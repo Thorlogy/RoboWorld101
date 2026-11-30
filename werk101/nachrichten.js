@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-11-30',
+    titel: 'Mond-Rover mit vier Raupen-Beinen übt in Tokio',
+    text: 'Die japanische Raumfahrtbehörde JAXA hat in Tokio ein Übungsmodell für einen neuen Mond-Rover gezeigt. An jedem seiner vier Beine hat er Ketten wie ein kleiner Bagger und ist damit langsam über Steine und durch eine nachgebaute Kratermulde gekrochen. Der echte Rover soll ab 2028 mit einer Rakete starten und am Südpol des Mondes nach gefrorenem Wasser suchen, die Landefähre dafür baut Indien.',
+    stand: 'Test',
+    quellen: ['https://newatlas.com/space-systems/jaxa-lupex-moon-rover-water-ice-rocket-fuel', 'https://tech.theworldinsiders.com/news/jaxa-shows-rover-test-model-for-lunar-water-mission-with-india/n3470'],
+    figur: 'rover', hintergrund: 'weltraum', bewegung: 'fahren',
+  },
+  {
     datum: '2026-11-28',
     titel: 'Roboterhand aus dem 3D-Drucker',
     text: 'Forschende in den USA haben eine Roboterhand gebaut, deren Gelenke und Knöchel aus einem 3D-Drucker kommen. Bewegt wird sie von kleinen Motoren, wie man sie aus dem Modellbau kennt, und man steuert sie am Computer, indem man die Bewegung einfach mit der Maus hinzieht. Geht der Strom aus, kehren die Finger von selbst in ihre Ruhestellung zurück, und im Team hat sogar ein Schüler mitgebaut.',
