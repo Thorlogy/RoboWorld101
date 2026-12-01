@@ -120,7 +120,7 @@ const KINDER = {
   auskunft: 'Dieser Roboter zeigt auf seinem Bildschirm den Weg. Hier verrät er, wo der Aufzug zur Schule ist.',
   fahrgast3: 'Diese beiden fahren mit dem Aufzug direkt hoch zur Schule.',
   tunnelbot: 'Dieser Roboter fährt an einer Schiene unter der Tunneldecke entlang und sucht Risse. Dabei fotografiert er aus Versehen ein Kind im Zug.',
-  notausgang: 'Ein Notausgang im Tunnel. Klopf dreimal an, dann passiert etwas!',
+  notausgang: 'Ein Notausgang im Tunnel. Durch solche Türen kommt man im Notfall schnell nach draußen.',
   versorgung: 'Dieser kleine Zug bringt Betonteile für die Tunnelwand zur großen Bohrmaschine.',
   fahrerin: 'Sie steuert die riesige Bohrmaschine von ihrem Platz mit den Bildschirmen aus.',
   geologin: 'Sie schaut, was die Maschine aus der Erde holt. Heute hat sie eine Versteinerung gefunden.',
@@ -179,7 +179,7 @@ const KINDER = {
   exoarbeit: 'Die Pflegerin trägt eine Stütze am Rücken. Ein Motor hilft ihr beim Heben.',
   prothese: 'Dieser Mann hat eine künstliche Hand. Er bewegt sie mit den Muskeln in seinem Arm.',
   melk: 'Die Kuh geht von allein zum Melkroboter. Ein Laser findet das Euter, dann setzt der Arm die Becher an.',
-  mondhebel: 'Ein kleiner Hebel an der Wand. Leg ihn um und schau, was passiert!',
+  mondhebel: 'Ein kleiner Hebel an der Wand, ganz ohne Schild. Wofür er wohl ist?',
   viper: 'Dieser Rover soll bald auf dem Mond nach Eis suchen. Er hat eigene Scheinwerfer, denn in manchen Kratern ist es immer dunkel.',
   ltv: 'Ein Mondauto ohne Dach. Wenn keine Astronauten da sind, lenkt man es von der Erde aus.',
   mondlander: 'Der Lander bringt Fracht und Rover auf den Mond. An Bord ist kein Mensch.',
@@ -278,3 +278,7 @@ Object.assign(KINDER, {
   bibliothekarin: 'Sie hilft dir, das richtige Buch zu finden. Und sie sorgt dafür, dass es leise bleibt, auch bei den Robotern.',
 });
 
+// Weihnachts-Special (nur im Dezember sichtbar)
+Object.assign(KINDER, {
+  advent: 'Ein Adventskalender mit 24 Türchen. Hinter jedem steckt ein Roboter aus unserer Welt, und jeden Tag im Dezember geht ein neues auf.',
+});
