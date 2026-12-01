@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-01',
+    titel: 'Roboter schwingt die Beine wie ein Wolf',
+    text: 'Forschende in München haben genau hingeschaut, wie ein Wolf trabt: Seine Beine schwingen dabei wie Pendel, und das spart Kraft. Ihr vierbeiniger Roboter eBert nutzt denselben Trick und bekommt nur im richtigen Moment einen kleinen Schubs, fast wie beim Schaukeln. So kommt bis zu 80 Prozent der Kraft für eine Bewegung aus dem Schwung seines Körpers.',
+    stand: 'Forschung',
+    quellen: ['https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/den-wolf-im-roboter-wecken', 'https://www.tierwelt.ch/artikel/forschung/was-ein-vierbeiniger-roboter-vom-wolf-lernen-kann', 'https://www.computerwoche.de/article/4254514/wenn-roboter-vom-wolf-lernen-die-natur-inspiriert-die-ki.html'],
+    figur: 'vierbeiner', hintergrund: 'labor', bewegung: 'laufen', werk: 'vierbeiner',
+  },
+  {
     datum: '2026-11-30',
     titel: 'Mond-Rover mit vier Raupen-Beinen übt in Tokio',
     text: 'Die japanische Raumfahrtbehörde JAXA hat in Tokio ein Übungsmodell für einen neuen Mond-Rover gezeigt. An jedem seiner vier Beine hat er Ketten wie ein kleiner Bagger und ist damit langsam über Steine und durch eine nachgebaute Kratermulde gekrochen. Der echte Rover soll ab 2028 mit einer Rakete starten und am Südpol des Mondes nach gefrorenem Wasser suchen, die Landefähre dafür baut Indien.',
