@@ -137,7 +137,7 @@ registerRoom({
       box: () => { const x = tuBot(state.g); return [TUX + x - 24, TUY + 44, 48, 66]; } },
     { id: 'notausgang', name: 'Notausgang', bereich: 'Rettung', aera: 'Tür', typ: 'Fluchttür im Tunnel',
       fakt: 'In U-Bahn-Tunneln gibt es in regelmäßigen Abständen Notausgänge und einen Fluchtweg neben dem Gleis.',
-      echt: 'Echt. Dass hinter dieser Tür etwas Geheimes liegt, ist erfunden. Wer dreimal anklopft, findet es.',
+      echt: 'Echt. Was hinter dieser Tür liegt, verrät niemand.',
       note: 'Dreimal anklopfen.', color: '#2f8f4e',
       box: () => [TUX + TU_DOOR.x - 36, TUY + TU_DOOR.y - 32, 72, 130] },
   ],

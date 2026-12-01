@@ -108,6 +108,26 @@ function nwSzene(n, f) {
   (NW_FIG[n.figur] || NW_FIG.humanoid)(p.x, p.y, f);
 }
 
+/* ---------- Adventskalender an der Studiowand (nur 1.–26. Dezember, weihnacht.js) ----------
+   24 Türchen, Türchen n ist ab dem n. Dezember offen. Hinter jedem steckt eine Figur aus RoboWorld mit ihrem Fakt.
+   Türchen 6, 13, 20 und 24 zeigen die Figuren der jeweiligen Stufe des Weihnachts-Specials. */
+const NW_ADVENT = ['melk', 'kellner', 'ohtwagen', 'beast', 'stanley', 'scanner', 'inventur', 'korbwurf', 'nereus', 'lunochod', 'wing', 'regalroboter',
+  'paketarm', 'marsrover', 'heli', 'magnetbahn', 'd2', 'rakete', 'schneeraeumer', 'schwarm', 'lieferauto', 'saug', 'paketbote', 'avatar'];
+const NW_KAL = { x: 156, y: 104, w: 76, h: 112 };
+// Lage der Türchen wie bei einem echten Kalender durcheinander (Reihe für Reihe, 4 Spalten × 6 Reihen)
+const NW_KAL_ORDNUNG = [17, 3, 22, 9, 12, 1, 19, 6, 24, 14, 4, 21, 8, 16, 2, 11, 5, 20, 13, 23, 10, 18, 7, 15];
+function nwKalender() {
+  const K = NW_KAL, offen = wnTuerchen();
+  box(K.x, K.y, K.w, K.h, '#7a2e2a', 3, 1.5);
+  text('ADVENT', K.x + K.w / 2, K.y + 12, 9, Object.assign({ align: 'center', color: '#f3efe4' }, NW_MONO));
+  NW_KAL_ORDNUNG.forEach((n, i) => {
+    const x = K.x + 5 + (i % 4) * 17, y = K.y + 18 + Math.floor(i / 4) * 15.5, auf = n <= offen;
+    box(x, y, 15, 13, auf ? '#f3efe4' : '#2f5880', 1, n === offen ? 1.6 : 0.8);
+    if (n === offen) { ctx.strokeStyle = '#f0b429'; ctx.lineWidth = 1.6; ctx.strokeRect(x - 1.5, y - 1.5, 18, 16); }
+    text(String(n), x + 7.5, y + 9.5, 7, Object.assign({ align: 'center', color: auf ? INK : '#cfdde3' }, NW_MONO));
+  });
+}
+
 /* ---------- Studio ---------- */
 // Kamera-Roboter: fährt auf der Schiene, die Neigung folgt
 const nwKamX = f => 214 + 22 * Math.sin(f * TAU / 60);
@@ -122,6 +142,7 @@ function drawNews(f) {
   box(40, 74, 110, 22, '#3a1a18', 3, 1.5); text('AUF SENDUNG', 95, 89, 11, Object.assign({ align: 'center', color: f % 20 < 14 ? '#ff6a5a' : '#8a3a32' }, NW_MONO));
   // Boden
   ctx.fillStyle = '#3b3d40'; ctx.fillRect(0, 360, RW, 40); line(0, 360, RW, 360, INK, 2);
+  if (istWeihnachtszeit()) withAlpha('advent', nwKalender);
 
   // Großer Bildschirm
   withAlpha('tagesmeldung', () => {
@@ -166,9 +187,15 @@ function drawNews(f) {
 
 registerRoom({
   key: 'news', name: 'Sendeturm: Nachrichtenstudio', level: 'Sendeturm',
-  hitOrder: ['kamerarobo', 'moderatorin', 'tagesmeldung'],
+  hitOrder: ['kamerarobo', 'moderatorin', ...(istWeihnachtszeit() ? ['advent'] : []), 'tagesmeldung'],
   draw: drawNews,
   robots: [
+    ...(istWeihnachtszeit() ? [{ id: 'advent', name: 'Adventskalender', bereich: 'Medien', aera: 'Dezember', typ: 'Kalender mit 24 Türchen', color: '#7a2e2a',
+      fakt: 'Hinter jedem Türchen steckt ein Roboter aus RoboWorld 101 mit einem echten Fakt. Jeden Tag im Dezember geht ein neues Türchen auf, bis Heiligabend.',
+      echt: 'Die Fakten hinter den Türchen stammen von den Karten der Roboter und sind echt. Der Kalender an der Studiowand ist ein Spaß zur Weihnachtszeit.',
+      note: 'Klick auf die Karte öffnet den Kalender.',
+      onSelect: () => window.openAdvent && window.openAdvent(),
+      box: () => [NWX + NW_KAL.x, NWY + NW_KAL.y, NW_KAL.w, NW_KAL.h] }] : []),
     Object.assign({ id: 'tagesmeldung', name: 'Robo-Nachricht des Tages', bereich: 'Medien', typ: 'Meldung auf dem großen Bildschirm', color: '#f0b429',
       note: 'Klick auf die Karte öffnet das Archiv mit allen Meldungen.',
       onSelect: () => window.openNachrichten && window.openNachrichten(),
@@ -229,4 +256,52 @@ registerRoom({
   box.querySelector('header button').addEventListener('click', close);
   box.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); });
   window.openNachrichten = () => { box.hidden = false; };
+})();
+
+/* ---------- Adventskalender-Fenster (Stil wie das Archiv) ----------
+   Geöffnete Türchen merkt sich der Browser (werk101-advent). Geht das nicht (privates Fenster), sind alle fälligen Türchen offen. */
+(function () {
+  if (!istWeihnachtszeit()) return;
+  const css = document.createElement('style');
+  css.textContent = `.advent .tueren{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 10px}
+.advent .tueren button{font:700 18px "Saira Condensed",sans-serif;padding:8px 0;border:2px solid #2a2723;background:#2f5880;color:#f3efe4;cursor:pointer}
+.advent .tueren button.auf{background:#f3efe4;color:#2a2723}.advent .tueren button.heute{outline:3px solid #f0b429;outline-offset:1px}
+.advent .tueren button:disabled{background:#8a8f94;color:#cfd2d4;cursor:default}
+.advent .inhalt{border-top:2px solid #2a2723;padding:10px 0 0;min-height:72px}`;
+  document.head.appendChild(css);
+  const win = document.createElement('section'); win.className = 'nachrichten advent'; win.hidden = true; win.setAttribute('aria-label', 'Adventskalender');
+  win.innerHTML = '<header><b>ADVENTSKALENDER</b><button type="button">Schließen</button></header><div class="tueren"></div><div class="inhalt"></div>';
+  document.body.appendChild(win);
+  const tueren = win.querySelector('.tueren'), inhalt = win.querySelector('.inhalt'), offen = wnTuerchen();
+  let gemerkt = null;
+  try { gemerkt = new Set(JSON.parse(localStorage.getItem('werk101-advent') || '[]')); } catch (e) { gemerkt = null; }
+  const merken = n => { if (!gemerkt) return; gemerkt.add(n); try { localStorage.setItem('werk101-advent', JSON.stringify([...gemerkt])); } catch (e) { /* egal */ } };
+  const hinweis = () => { inhalt.textContent = offen >= 24 ? 'Alle 24 Türchen sind offen. Frohe Weihnachten!' : `Heute ist Türchen ${offen} dran. Hinter jedem Türchen wartet ein Roboter aus unserer Welt.`; };
+  function zeige(n, b) {
+    const id = NW_ADVENT[n - 1], r = typeof byId !== 'undefined' && byId[id];
+    if (!r) return;
+    merken(n); b.classList.add('auf');
+    const kid = typeof simpleMode !== 'undefined' && simpleMode && typeof KINDER !== 'undefined' && KINDER[id];
+    inhalt.textContent = '';
+    const h = document.createElement('h3'); h.textContent = `Türchen ${n} · ${r.name}`;
+    const p = document.createElement('p'); p.textContent = kid || r.fakt || '';
+    const z = document.createElement('button'); z.type = 'button'; z.className = 'zum'; z.textContent = 'Zum Roboter →';
+    z.addEventListener('click', () => { win.hidden = true; select(id, true); });
+    inhalt.append(h, p, z);
+  }
+  for (const n of NW_KAL_ORDNUNG) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    if (n > offen) { b.disabled = true; b.title = `Geht am ${n}. Dezember auf`; }
+    else {
+      if (!gemerkt || gemerkt.has(n)) b.classList.add('auf');
+      if (n === offen) b.classList.add('heute');
+      b.addEventListener('click', () => zeige(n, b));
+    }
+    tueren.appendChild(b);
+  }
+  hinweis();
+  const close = () => { win.hidden = true; };
+  win.querySelector('header button').addEventListener('click', close);
+  win.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); });
+  window.openAdvent = () => { win.hidden = false; };
 })();

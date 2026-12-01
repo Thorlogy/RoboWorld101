@@ -28,6 +28,8 @@ const MELDUNGEN = [
   { runde: 4, g: 20, text: 'Mars-Testgelände: Der Rover macht ein Selfie mit seinem Kameraarm.', ort: () => mlRaum('mars') },
   { runde: 5, g: 380, text: 'Katastrophenschutz: Das verdächtige Paket ist nur das, was die Möwe vom Dach geklaut hat.', ort: () => mlRaum('kat') },
 ];
+// Weihnachts-Special: einmal pro Sitzung der Hinweis auf das Türchen des Tages (weihnacht.js)
+if (istWeihnachtszeit()) MELDUNGEN.push({ runde: 1, g: 30, text: wnTuerchen() >= 24 ? 'Sendeturm: Alle 24 Türchen im Adventskalender sind offen.' : `Sendeturm: Im Adventskalender ist Türchen ${wnTuerchen()} offen.`, ort: () => [rx(roomOf('news').c) + 194, ry(roomOf('news').r) + 160] });
 const ML_WIEDER = 15 * 60, ML_ABSTAND = 25;
 const mlGesehen = new Map(); let mlZuletzt = -Infinity;
 function meldung(text, x, y) {
