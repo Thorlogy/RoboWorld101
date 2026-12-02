@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-02',
+    titel: 'Tauchroboter soll Schiffe unter Wasser prüfen',
+    text: 'Forschende in Deutschland haben einen Tauchroboter gebaut, der Schiffe und Hafenmauern unter Wasser untersuchen soll, ohne dass das Schiff aus dem Wasser muss. Wer ihn steuert, sieht durch eine besondere Brille rundherum, was seine Kamera sieht. In einem großen Wasserbecken in Rostock hat er seine erste Probe bestanden, später soll er auch kleine Schäden reparieren.',
+    stand: 'Test',
+    quellen: ['https://www.iosb-ast.fraunhofer.de/de/presse/pressemitteilungen/modulare-unterwasserplattform-werkzeuge-inspektiom.html', 'https://interestingengineering.com/ai-robotics/underwater-robot-repairs-ships'],
+    figur: 'tauchroboter', hintergrund: 'meer', bewegung: 'schwimmen', werk: 'rumpfrov',
+  },
+  {
     datum: '2026-12-01',
     titel: 'Roboter schwingt die Beine wie ein Wolf',
     text: 'Forschende in München haben genau hingeschaut, wie ein Wolf trabt: Seine Beine schwingen dabei wie Pendel, und das spart Kraft. Ihr vierbeiniger Roboter eBert nutzt denselben Trick und bekommt nur im richtigen Moment einen kleinen Schubs, fast wie beim Schaukeln. So kommt bis zu 80 Prozent der Kraft für eine Bewegung aus dem Schwung seines Körpers.',
