@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-03',
+    titel: 'Falt-Roboter gehorcht einem einzigen Magneten',
+    text: 'Forschende in Princeton in den USA haben einen weichen Roboter gebaut, der gefaltet ist wie bei Origami. Seine vier Teile können sich einzeln zusammenfalten und wieder auseinanderziehen, so nimmt er 16 verschiedene Formen an. Gesteuert wird er nur mit einem Magneten an einem Ende und einem Magnetfeld von außen, und viel kleiner könnte er später vielleicht Medizin durch den Körper tragen.',
+    stand: 'Forschung',
+    quellen: ['https://www.princeton.edu/news/2026/11/30/just-one-magnet-opens-fundamentally-new-way-controlling-robots', 'https://www.forschung-und-wissen.de/nachrichten/technik/origami-roboter-speichert-16-formen-mit-nur-einem-magneten-133715396'],
+    figur: 'arm', hintergrund: 'labor', bewegung: 'stehen',
+  },
+  {
     datum: '2026-12-02',
     titel: 'Tauchroboter soll Schiffe unter Wasser prüfen',
     text: 'Forschende in Deutschland haben einen Tauchroboter gebaut, der Schiffe und Hafenmauern unter Wasser untersuchen soll, ohne dass das Schiff aus dem Wasser muss. Wer ihn steuert, sieht durch eine besondere Brille rundherum, was seine Kamera sieht. In einem großen Wasserbecken in Rostock hat er seine erste Probe bestanden, später soll er auch kleine Schäden reparieren.',
