@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-04',
+    titel: 'Mini-Roboter läuft mit Muskeln aus dem Labor',
+    text: 'Forschende der Northwestern University in den USA haben einen Roboter gebaut, der kaum größer ist als ein Zuckerwürfel. Er läuft mit zwei Strängen aus echtem Muskelgewebe, das im Labor gewachsen ist. In den Muskeln stecken dünne, weiche Fäden: Sie geben den Muskeln mit Strom das Zeichen zum Zusammenziehen und spüren gleichzeitig, wie sich der Muskel bewegt, damit er nicht so schnell müde wird.',
+    stand: 'Forschung',
+    quellen: ['https://news.northwestern.edu/stories/2026/12/walking-biohybrid-robots-combine-embedded-electronics-with-organic-muscles', 'https://wisevoter.com/world/us/il/evanston/2026/12/02/northwestern-biohybrid-robot-lab-grown-muscle', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13081879/'],
+    figur: 'vierbeiner', hintergrund: 'labor', bewegung: 'laufen',
+  },
+  {
     datum: '2026-12-03',
     titel: 'Falt-Roboter gehorcht einem einzigen Magneten',
     text: 'Forschende in Princeton in den USA haben einen weichen Roboter gebaut, der gefaltet ist wie bei Origami. Seine vier Teile können sich einzeln zusammenfalten und wieder auseinanderziehen, so nimmt er 16 verschiedene Formen an. Gesteuert wird er nur mit einem Magneten an einem Ende und einem Magnetfeld von außen, und viel kleiner könnte er später vielleicht Medizin durch den Körper tragen.',
