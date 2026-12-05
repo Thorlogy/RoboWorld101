@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-05',
+    titel: 'Roboterarm merkt sich, wo die Klötzchen liegen',
+    text: 'Forschende am MIT und an der Carnegie Mellon University in den USA haben einem Roboterarm ein neues Gedächtnis gegeben. Er merkt sich wichtige Dinge, die er vor vielen Schritten gesehen hat, zum Beispiel wo ein Klötzchen lag, und kann es dann zurück in eine Schublade legen. Beim Aufräumen von Klötzchen klappte das in etwa 92 von 100 Versuchen, am Computer und mit einem echten Roboterarm.',
+    stand: 'Forschung',
+    quellen: ['https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201', 'https://interestingengineering.com/ai-robotics/mits-robot-memory-model'],
+    figur: 'arm', hintergrund: 'labor', bewegung: 'greifen',
+  },
+  {
     datum: '2026-12-04',
     titel: 'Mini-Roboter läuft mit Muskeln aus dem Labor',
     text: 'Forschende der Northwestern University in den USA haben einen Roboter gebaut, der kaum größer ist als ein Zuckerwürfel. Er läuft mit zwei Strängen aus echtem Muskelgewebe, das im Labor gewachsen ist. In den Muskeln stecken dünne, weiche Fäden: Sie geben den Muskeln mit Strom das Zeichen zum Zusammenziehen und spüren gleichzeitig, wie sich der Muskel bewegt, damit er nicht so schnell müde wird.',
