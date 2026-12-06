@@ -336,3 +336,6 @@ const NACHRICHTEN = [
     figur: 'huepfer', hintergrund: 'labor', bewegung: 'huepfen',
   },
 ];
+
+/* Psst, du hast den Quelltext gefunden! Frohen Nikolaus, 6. Dezember 2026. Hoffentlich steckt heute etwas Schönes im Stiefel. */
+if (typeof console !== 'undefined') console.log('%c🎅 Frohen Nikolaus! Die Roboter in RoboWorld haben ihre Stiefel geputzt.', 'color:#c0392b;font-weight:bold');
