@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-06',
+    titel: 'Spinnennetze helfen Robotern beim Tasten',
+    text: 'Forschende aus der Schweiz und England haben sich genau angeschaut, wie Spinnen ihre Netze bauen. Nach diesem Vorbild haben sie weiche Tast-Sensoren für Roboter gemacht, zum Beispiel für eine Roboter-Fingerspitze und einen Greifer. Die Form des Netzes hilft dem Roboter zu spüren, an welcher Stelle er berührt wird.',
+    stand: 'Forschung',
+    quellen: ['https://www.bristol.ac.uk/news/2026/december/spider-webs-spun-into-smarter-sensors.html', 'https://www.epfl.ch/research/domains/robotics/highlights/'],
+    figur: 'arm', hintergrund: 'labor', bewegung: 'greifen',
+  },
+  {
     datum: '2026-12-05',
     titel: 'Roboterarm merkt sich, wo die Klötzchen liegen',
     text: 'Forschende am MIT und an der Carnegie Mellon University in den USA haben einem Roboterarm ein neues Gedächtnis gegeben. Er merkt sich wichtige Dinge, die er vor vielen Schritten gesehen hat, zum Beispiel wo ein Klötzchen lag, und kann es dann zurück in eine Schublade legen. Beim Aufräumen von Klötzchen klappte das in etwa 92 von 100 Versuchen, am Computer und mit einem echten Roboterarm.',
