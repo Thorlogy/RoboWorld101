@@ -135,7 +135,7 @@ const ROOMS = [
   { r: -14, c: 2, name: 'Mond: Basis-Ausbau', built: 'mond3', outdoor: true, mond: true },
 ];
 /* ---------- Advent: Weihnachtsmarkt und Lichterketten (rooms/markt.js) ----------
-   Markt vom 1. Advent bis 23. Dezember, Lichterketten vom 1. Advent bis 6. Januar.
+   Markt vom 1. Advent bis 27. Dezember (am 28. wird abgebaut), Lichterketten vom 1. Advent bis 6. Januar.
    In der Zeit liegt der Markt zwischen Stadtbibliothek und Farm 106, alles rechts davon rückt eine Spalte weiter.
    Testen: ?advent=an oder ?advent=aus */
 const ADVENT = (() => {
@@ -144,7 +144,7 @@ const ADVENT = (() => {
   const j = d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear();
   const vierter = new Date(j, 11, 24 - new Date(j, 11, 24).getDay());   // Sonntag am oder vor Heiligabend
   const erster = new Date(j, 11, vierter.getDate() - 21);
-  let markt = heute >= erster && heute <= new Date(j, 11, 23), lichter = heute >= erster && heute <= new Date(j + 1, 0, 6);
+  let markt = heute >= erster && heute <= new Date(j, 11, 27), lichter = heute >= erster && heute <= new Date(j + 1, 0, 6);
   if (q === 'an') markt = lichter = true;
   if (q === 'aus') markt = lichter = false;
   return { markt, lichter };

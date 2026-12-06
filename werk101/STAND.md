@@ -63,7 +63,7 @@ index.html, kit.js, rooms/*.js, kinder.js, runners.js, himmel.js, welt.js, avata
 - Farm bis Arktis um 1,5 Spalten nach rechts; graben.js/arktis.js/meldungen.js auf `roomOf` umgestellt (waren 4 Spalten verrutscht).
 
 ## Erledigt 06.12.2026 (Version 20261206a)
-- Weihnachtsmarkt (rooms/markt.js) mit Glühwein-Roboter (Vorbild Oberlab) und Crêpe-Roboter (Vorbild Morirobo), Weihnachtsbaum; nur in der Adventszeit (`ADVENT` in kit.js, Test `?advent=an|aus`). Lichterketten an allen Häusern nach Tageszeit (Dämmerungsschalter + Zeitschaltuhr).
+- Weihnachtsmarkt (rooms/markt.js) mit Glühwein-Roboter (Vorbild Oberlab) und Crêpe-Roboter (Vorbild Morirobo), Weihnachtsbaum; vom 1. Advent bis 27. Dezember, am 28. abgebaut (`ADVENT` in kit.js, Test `?advent=an|aus`). Lichterketten an allen Häusern nach Tageszeit (Dämmerungsschalter + Zeitschaltuhr).
 
 ## Erkenntnisse
 - Saisonale Felder: in kit.js direkt nach `ROOMS` einfügen und rechts davon `o.c += 1` – vor allen Raumdateien, dann stimmen alle `roomOf`-Konstanten. Raumdatei nur registrieren, wenn das Feld existiert.
