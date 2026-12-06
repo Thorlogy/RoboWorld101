@@ -134,6 +134,25 @@ const ROOMS = [
   { r: -15, c: 1, name: 'Mond: Raumstation Gateway', built: 'mond2', outdoor: true, mond: true },
   { r: -14, c: 2, name: 'Mond: Basis-Ausbau', built: 'mond3', outdoor: true, mond: true },
 ];
+/* ---------- Advent: Weihnachtsmarkt und Lichterketten (rooms/markt.js) ----------
+   Markt vom 1. Advent bis 23. Dezember, Lichterketten vom 1. Advent bis 6. Januar.
+   In der Zeit liegt der Markt zwischen Stadtbibliothek und Farm 106, alles rechts davon rückt eine Spalte weiter.
+   Testen: ?advent=an oder ?advent=aus */
+const ADVENT = (() => {
+  const q = new URLSearchParams(location.search).get('advent');
+  const d = new Date(), heute = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const j = d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear();
+  const vierter = new Date(j, 11, 24 - new Date(j, 11, 24).getDay());   // Sonntag am oder vor Heiligabend
+  const erster = new Date(j, 11, vierter.getDate() - 21);
+  let markt = heute >= erster && heute <= new Date(j, 11, 23), lichter = heute >= erster && heute <= new Date(j + 1, 0, 6);
+  if (q === 'an') markt = lichter = true;
+  if (q === 'aus') markt = lichter = false;
+  return { markt, lichter };
+})();
+if (ADVENT.markt) {
+  for (const o of ROOMS) if (o.c >= 17.5) o.c += 1;
+  ROOMS.push({ r: 6, c: 17.5, name: 'Weihnachtsmarkt', built: 'markt', outdoor: true });
+}
 const roomOf = key => ROOMS.find(x => x.built === key);
 // geheime Räume erscheinen erst nach dem Freischalten (state.secret)
 const isOpen = room => !room || ((!room.secret || state.secret) && (!room.mond || state.mond));

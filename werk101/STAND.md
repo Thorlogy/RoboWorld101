@@ -62,7 +62,11 @@ index.html, kit.js, rooms/*.js, kinder.js, runners.js, himmel.js, welt.js, avata
 - Haus 108 Stadtbibliothek (c 16) mit Rückgabe-Sortieranlage, Inventur-Roboter, Selbstverbucher, Roboter-Ecke (echte Titel nur in Worten), Bibliothekarin; Binär-Gespräch „Hi“ + „Psst!“. R-101: Botengänge Leihbuch und Leihfilm.
 - Farm bis Arktis um 1,5 Spalten nach rechts; graben.js/arktis.js/meldungen.js auf `roomOf` umgestellt (waren 4 Spalten verrutscht).
 
+## Erledigt 06.12.2026 (Version 20261206a)
+- Weihnachtsmarkt (rooms/markt.js) mit Glühwein-Roboter (Vorbild Oberlab) und Crêpe-Roboter (Vorbild Morirobo), Weihnachtsbaum; nur in der Adventszeit (`ADVENT` in kit.js, Test `?advent=an|aus`). Lichterketten an allen Häusern nach Tageszeit (Dämmerungsschalter + Zeitschaltuhr).
+
 ## Erkenntnisse
+- Saisonale Felder: in kit.js direkt nach `ROOMS` einfügen und rechts davon `o.c += 1` – vor allen Raumdateien, dann stimmen alle `roomOf`-Konstanten. Raumdatei nur registrieren, wenn das Feld existiert.
 - Feste Spalten wie `rx(26)` in Raumdateien vermeiden: beim Verschieben in kit.js wandern sie nicht mit. Immer `rx(roomOf('<key>').c)`.
 - Zwei Szenen auf einer Fläche: Wechsel pro 5-s-Runde über `Math.floor(state.g / 60) % 2`; Figuren am Rundenende in gleicher Pose wie im anderen Modus enden lassen. check.py prüft nur `state.g` beim Laden, den zweiten Modus selbst ansehen.
 - Botengang-Dinge nicht nach Wörtern benennen, die in Befehlen vorkommen („Roboter“): `avZiel` vergleicht das letzte Wort.
@@ -128,6 +132,7 @@ index.html, kit.js, rooms/*.js, kinder.js, runners.js, himmel.js, welt.js, avata
 5. **Was ein Roboter über uns speichert:** welche Daten (Grundriss beim Saugroboter, Straße bei der Klingelkamera) und wo man es abschaltet. Kindgerecht, ohne Angstmache.
 
 ## Nächster Schritt (Ideen)
+0. Idee vom Nutzer (06.12.2026): **Drohnen-Lichtershow an Neujahr** (Silvester/Neujahr am Himmel, nur um den Jahreswechsel; echte Vorbilder recherchieren). Noch nicht gebaut.
 1. Tägliche geplante Aufgabe „Robo-Nachrichten“ läuft (Pull Request statt Push). Bei Bedarf Quellenliste in tools/news_check.js erweitern.
 2. Teil H: als Nächstes H2 „Roboter irren sich“ – kann im Kamera-Modus des Roboterblicks ansetzen (einzelne absichtlich falsche Kästchen mit Erklärung).
 3. Chipfabrik-UG (Reinstwasser) und Tour-Station.

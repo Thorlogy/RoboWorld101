@@ -26,6 +26,7 @@ Lies außerdem `werk101/FEHLER.md`: Dort stehen gemeldete Fehler und die Regeln,
 - Eigene Figur R-101 in `avatar.js` (Botengänge in `AUFTRAEGE`, Knöpfe in `KNOEPFE`). Ereignisse zwischen Räumen über `WELT.emit/on`.
 - Geheime Felder: `secret: true` in `ROOMS`; sie sind erst nach `unlockSecret()` (dreimal am Notausgang im U-Bahn-Tunnel klopfen) sichtbar; noch einmal dreimal klopfen versteckt sie wieder (`lockSecret()`). Nicht in Tour oder Raumliste verraten.
 - Geheimer Mond: Hebel in der Satelliten-Werkstatt (`mondhebel`) teleportiert zu den Feldern `mond1`/`mond2` (`mond: true` in `ROOMS`, eigener Schalter `state.mond`, Code in `rooms/mond.js`); der Hebel am Lander bringt zurück.
+- Adventszeit: `ADVENT` in `kit.js` schaltet den Weihnachtsmarkt (`rooms/markt.js`, schiebt alles ab c 17.5 eine Spalte weiter) und die Lichterketten. Testen mit `?advent=an` oder `?advent=aus`.
 - Karten können `onSelect()` haben (z. B. ELIZA öffnet ein Chatfenster). Der ELIZA-Chat ist regelbasiert wie 1966 und muss kindgerecht bleiben.
 - Nach jeder Änderung die Version `?v=YYYYMMDDx` an allen Skripten in `index.html` hochzählen (Cache).
 

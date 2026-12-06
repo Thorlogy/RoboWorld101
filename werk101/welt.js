@@ -175,7 +175,7 @@ function wetterEffekte(x0, y0, x1, y1) {
 // Räume, die zu bestimmten Zeiten geschlossen sind: Menschen gehen heim, Roboter laden
 const ZU = {
   kantine: ['nacht'], supermarkt: ['nacht'], museum: ['abend', 'nacht'], sport: ['nacht'], film: ['nacht'],
-  schule: ['nacht'], klasse2: ['abend', 'nacht'], info: ['abend', 'nacht'], robotik: ['nacht'], imbiss: ['nacht'],
+  schule: ['nacht'], klasse2: ['abend', 'nacht'], info: ['abend', 'nacht'], robotik: ['nacht'], imbiss: ['nacht'], markt: ['nacht'],
 };
 // Figuren, die nur zu bestimmten Zeiten unterwegs sind
 const NUR = { klasse: ['morgen', 'mittag'] };
