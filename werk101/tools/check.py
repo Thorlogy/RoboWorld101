@@ -36,6 +36,8 @@ async def main(rooms):
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('file://' + os.path.join(ROOT, 'index.html') + '?phase=mittag&stunde=10')
         await pg.wait_for_timeout(600)
+        # Teststrecke: MPC-Fahrt wird im Hintergrund gerechnet, erst danach prüfen
+        await pg.wait_for_function('typeof TS_FAHRT === "undefined" || TS_FAHRT !== null', timeout=20000)
         await pg.evaluate(TEXT_HOOK)
         keys = rooms or await pg.evaluate('BUILT.map(d => d.key)')
         ok = True

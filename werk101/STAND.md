@@ -22,7 +22,7 @@ index.html, kit.js, rooms/*.js, kinder.js, runners.js, himmel.js, welt.js, avata
 
 ## Weltkarte (Reihe 6 = EG, 7–9 = UG 1–3)
 - Links (EG): Wüste c −25 bis −22, Gebirge c −21 bis −13, Stausee c −12 bis −10, Wasserkraftwerk c −9, Paketzentrum c −8, Magnetbahn-Bahnhof c −7, Flughafen c −6 … Straße c −1.
-- Rechts (EG): Häuser bis Haus 104 (c 10.5), Haus 105 Chipfabrik c 12–13 (`haus: 6`, `H6`), Haus 107 Sendeturm c 14.5 (`haus: 7`, `H7`, Mast `TURM`), Haus 108 Stadtbibliothek c 16 (`haus: 8`, `H8`), Farm 106 c 17.5 (r 5–6), Ladepark c 18.5, Fusion c 19.5, Feuerwache c 20.5, Seehafen c 21.5–25.5, Ozean c 26.5–30.5, Marianengraben c 31.5–33.5 (r 6) mit Graben in r 8/9 bei c 32.5, Arktis c 34.5–37.5. (20261018a: alles ab Farm um weitere 1,5 Spalten nach rechts.)
+- Rechts (EG): Häuser bis Haus 104 (c 10.5), Haus 105 Chipfabrik c 12–13 (`haus: 6`, `H6`), Haus 107 Sendeturm c 14.5 (`haus: 7`, `H7`, Mast `TURM`), Haus 108 Stadtbibliothek c 16 (`haus: 8`, `H8`), Farm 106 c 17.5 (r 5–6), Ladepark c 18.5, Teststrecke c 19.5, Fusion c 20.5, Feuerwache c 21.5, Seehafen c 22.5–26.5, Ozean c 27.5–31.5, Marianengraben c 32.5–34.5 (r 6) mit Graben in r 8/9 bei c 33.5, Arktis c 35.5–38.5 (20261207a; im Advent alles ab Farm noch eine Spalte weiter, Weihnachtsmarkt bei c 17.5). (20261018a: alles ab Farm um weitere 1,5 Spalten nach rechts.)
 - Unter der Erde: Wasserwerk UG 1 c −9; Bergwerk UG 1–3 c −5/−4 mit Schacht; Kläranlage UG 1 c −3; Kanal UG 1 c −2/−1; Tiefbahnhof UG 1 und Zugwerk UG 2 c 8–9.
 - Maßstäbe: normal 1 m ≈ 69; Bergwerk 1 : 2; Arktis 1 : 2; Hafen 1 : 4; Stausee 1 : 8; Ozean 1 : 12; Marianengraben: Tiefe stark verkürzt (`grTiefe`), Tiere vergrößert (jeweils auf den Karten genannt).
 - Alle Positionen über `roomOf(...)`: zum Verschieben reicht die Spalte in kit.js.
@@ -65,7 +65,11 @@ index.html, kit.js, rooms/*.js, kinder.js, runners.js, himmel.js, welt.js, avata
 ## Erledigt 06.12.2026 (Version 20261206a)
 - Weihnachtsmarkt (rooms/markt.js) mit Glühwein-Roboter (Vorbild Oberlab) und Crêpe-Roboter (Vorbild Morirobo), Weihnachtsbaum; vom 1. Advent bis 27. Dezember, am 28. abgebaut (`ADVENT` in kit.js, Test `?advent=an|aus`). Lichterketten an allen Häusern nach Tageszeit (Dämmerungsschalter + Zeitschaltuhr).
 
+## Erledigt 07.12.2026 (Version 20261207a)
+- Teststrecke (rooms/teststrecke.js): Modellauto 1:10 (Vorbild MuSHR) fährt mit echter, im Browser gerechneter MPC um zwei Bälle; Bildschirm mit Sollweg, Vorhersage, Hindernissen und Messwerten (angelehnt an mpc_python). Idee aus einem LinkedIn-Post des Nutzers.
+
 ## Erkenntnisse
+- Rechnende Szenen (Regelung, Simulation): einmal im Hintergrund in Stücken vorrechnen und abspielen; Sollgröße zeitlich laufen lassen, dann schließt die Schleife nahtlos. check.py auf das Ergebnis warten lassen.
 - Saisonale Felder: in kit.js direkt nach `ROOMS` einfügen und rechts davon `o.c += 1` – vor allen Raumdateien, dann stimmen alle `roomOf`-Konstanten. Raumdatei nur registrieren, wenn das Feld existiert.
 - Feste Spalten wie `rx(26)` in Raumdateien vermeiden: beim Verschieben in kit.js wandern sie nicht mit. Immer `rx(roomOf('<key>').c)`.
 - Zwei Szenen auf einer Fläche: Wechsel pro 5-s-Runde über `Math.floor(state.g / 60) % 2`; Figuren am Rundenende in gleicher Pose wie im anderen Modus enden lassen. check.py prüft nur `state.g` beim Laden, den zweiten Modus selbst ansehen.
