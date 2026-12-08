@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-08',
+    titel: 'Tomaten-Roboter hilft jetzt auch auf anderen Höfen',
+    text: 'Eine Firma in Japan, die Kirschtomaten im Gewächshaus anbaut, hat sich selbst einen Ernteroboter gebaut. Er fährt auf Schienen zwischen den Pflanzen, erkennt mit einer Kamera die reifen Tomaten und saugt sie vorsichtig ab. Jetzt wird er auch in zwei anderen Gewächshäusern ausprobiert.',
+    stand: 'Test',
+    quellen: ['https://spectrum.ieee.org/video-friday-general-purpose-robot', 'https://roboticsandautomationnews.com/2026/12/07/japanese-tomato-grower-takes-harvesting-robots-into-commercial-greenhouse-trials/108189/', 'https://www.hortidaily.com/article/9899294/japanese-farms-start-robotic-cherry-tomato-harvesting/'],
+    figur: 'arm', hintergrund: 'feld', bewegung: 'greifen', werk: 'ernte',
+  },
+  {
     datum: '2026-12-06',
     titel: 'Spinnennetze helfen Robotern beim Tasten',
     text: 'Forschende aus der Schweiz und England haben sich genau angeschaut, wie Spinnen ihre Netze bauen. Nach diesem Vorbild haben sie weiche Tast-Sensoren für Roboter gemacht, zum Beispiel für eine Roboter-Fingerspitze und einen Greifer. Die Form des Netzes hilft dem Roboter zu spüren, an welcher Stelle er berührt wird.',
