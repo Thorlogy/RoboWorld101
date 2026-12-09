@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-09',
+    titel: 'Drohne riecht mit Fühlern von Seidenspinnern',
+    text: 'Forschende in Tokio in Japan haben einer kleinen Drohne eine Art Nase gegeben: Links und rechts trägt sie je einen echten Fühler von einem Seidenspinner, das ist ein Nachtfalter. Merkt der Fühler auf einer Seite einen bestimmten Duft zuerst, dreht sich die Drohne in diese Richtung. Bisher klappt das nur drinnen im Labor, später könnte so etwas Stoffe in der Luft aufspüren, wo Menschen schlecht hinkommen.',
+    stand: 'Forschung',
+    quellen: ['https://spectrum.ieee.org/moth-antenna-detector-drone', 'https://dronexl.co/2026/12/06/tokyo-tello-drone-silk-moth-antennae-odor-sensing/'],
+    figur: 'drohne', hintergrund: 'labor', bewegung: 'fliegen',
+  },
+  {
     datum: '2026-12-08',
     titel: 'Tomaten-Roboter hilft jetzt auch auf anderen Höfen',
     text: 'Eine Firma in Japan, die Kirschtomaten im Gewächshaus anbaut, hat sich selbst einen Ernteroboter gebaut. Er fährt auf Schienen zwischen den Pflanzen, erkennt mit einer Kamera die reifen Tomaten und saugt sie vorsichtig ab. Jetzt wird er auch in zwei anderen Gewächshäusern ausprobiert.',
