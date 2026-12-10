@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-10',
+    titel: 'Roboter findet seinen Weg ohne GPS',
+    text: 'Forschende am MIT in den USA haben Robotern beigebracht, ohne GPS herauszufinden, wo sie gerade sind. Der Roboter vergleicht, was seine Kamera am Boden sieht, mit einem Luftbild von oben, so wie wenn du mit einer Karte deinen Platz suchst. Fahrende Roboter haben das in einem Park, auf einem Campus und in einem Lager im Wald ausprobiert und wussten danach auf wenige Meter genau, wo sie stehen.',
+    stand: 'Forschung',
+    quellen: ['https://news.mit.edu/2026/no-gps-no-problem-1210', 'https://arxiv.org/html/2606.06312'],
+    figur: 'rover', hintergrund: 'feld', bewegung: 'fahren',
+  },
+  {
     datum: '2026-12-09',
     titel: 'Drohne riecht mit Fühlern von Seidenspinnern',
     text: 'Forschende in Tokio in Japan haben einer kleinen Drohne eine Art Nase gegeben: Links und rechts trägt sie je einen echten Fühler von einem Seidenspinner, das ist ein Nachtfalter. Merkt der Fühler auf einer Seite einen bestimmten Duft zuerst, dreht sich die Drohne in diese Richtung. Bisher klappt das nur drinnen im Labor, später könnte so etwas Stoffe in der Luft aufspüren, wo Menschen schlecht hinkommen.',
