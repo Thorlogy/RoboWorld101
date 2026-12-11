@@ -154,6 +154,16 @@ if (ADVENT.markt) {
   for (const o of ROOMS) if (o.c >= 17.5) o.c += 1;
   ROOMS.push({ r: 6, c: 17.5, name: 'Weihnachtsmarkt', built: 'markt', outdoor: true });
 }
+// Weihnachtsmütze für den Advent: x, y = Kopfmitte, face = Blickrichtung (Zipfel hängt nach hinten)
+function muetze(x, y, face = 1, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * face, s);
+  ctx.beginPath(); ctx.moveTo(-11, -8); ctx.lineTo(11, -8);
+  ctx.quadraticCurveTo(9, -26, -6, -24); ctx.quadraticCurveTo(-14, -22, -19, -13); ctx.quadraticCurveTo(-13, -15, -11, -8);
+  ctx.closePath(); paint('#c62f2f', INK, 1.5);
+  circle(-19, -12, 3.5, '#f3f1ea', INK, 1);
+  box(-13, -11, 26, 5, '#f3f1ea', 2, 1.2);
+  ctx.restore();
+}
 const roomOf = key => ROOMS.find(x => x.built === key);
 // geheime Räume erscheinen erst nach dem Freischalten (state.secret)
 const isOpen = room => !room || ((!room.secret || state.secret) && (!room.mond || state.mond));

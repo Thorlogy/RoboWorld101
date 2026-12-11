@@ -125,7 +125,9 @@ function drawWohnen(f) {
       ctx.restore();
     } else box(470, 274, 16, 6, '#f3f1ea', 0, 1.2);
     if (P.parcel) { ctx.save(); ctx.globalAlpha *= P.parcel.a; drawParcel(P.parcel.x, P.parcel.y, P.parcel.open, P.parcel.s); ctx.restore(); }
-    if (P.sock) { const k = P.sock; limb(k.x, k.y, k.x, k.y + 14, 5, '#c94040'); limb(k.x, k.y + 14, k.x - 7, k.y + 17, 5, '#c94040'); line(k.x - 2, k.y + 4, k.x + 2, k.y + 4, '#f3efe4', 2); }
+    if (P.sock) { const k = P.sock; limb(k.x, k.y, k.x, k.y + 14, 5, '#c94040'); limb(k.x, k.y + 14, k.x - 7, k.y + 17, 5, '#c94040'); line(k.x - 2, k.y + 4, k.x + 2, k.y + 4, '#f3efe4', 2);
+      // Advent: Schleife – die Socke ist ein Weihnachtsgeschenk
+      if (ADVENT.lichter) { const y = k.y + 9; for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(k.x, y); ctx.lineTo(k.x + d * 6, y - 3.5); ctx.lineTo(k.x + d * 6, y + 3.5); ctx.closePath(); paint('#f0b429', INK, 1); } circle(k.x, y, 1.8, '#f0b429', INK, 1); } }
   });
   withAlpha('hund2', () => {
     const p = dogPose(f), bl = ballPos(f);

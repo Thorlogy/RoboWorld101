@@ -319,3 +319,23 @@ if (ADVENT.markt) {
 document.addEventListener('DOMContentLoaded', () => typeof KINDER !== 'undefined' && ADVENT.lichter && Object.assign(KINDER, {
   hauslichter: 'Im Advent hängen an allen Häusern Lichterketten. Sie gehen an, wenn es dunkel wird, und spät am Abend wieder aus.',
 }));
+
+/* ---------- Advent in anderen Räumen: Karten und Kindertexte (Zeichnung steckt in den Raumdateien) ----------
+   Sendeturm: Mütze, Lichterketten · Kantine: Weihnachtsstrumpf · Wohnen: Socke mit Schleife ·
+   Satelliten-Werkstatt: Mütze auf dem Würfelroboter · Abendhimmel: Weihnachten auf der Raumstation */
+if (ADVENT.lichter) {
+  const karte = (id, o) => { const r = ROBOTS.find(x => x.id === id); if (r) Object.assign(r, o); };
+  karte('moderatorin', { note: 'Trägt im Advent eine Mütze. Die Meldungen bleiben trotzdem echt und geprüft.' });
+  karte('kamerarobo', { note: 'Im Advent hängt eine Lichterkette am Stativ. Ins Bild kommt sie nicht, die Kamera schaut ja nach vorn.' });
+  karte('saug', { note: 'Hat einen Weihnachtsstrumpf erwischt. Wo der herkommt, weiß in der Kantine niemand.' });
+  karte('opa', { note: 'Weihnachtsgeschenk im Riesenkarton: eine einzelne rote Socke mit Schleife. Die zweite hat wohl der Saugroboter in der Kantine.' });
+  const ab = ROBOTS.find(x => x.id === 'astrobee');
+  if (ab) karte('astrobee', { note: 'Gleitet im Advent mit Mütze. Beim Abbremsen rutscht sie ein Stück weiter.',
+    echt: ab.echt + ' Die Mütze ist ausgedacht. Dass sie beim Abbremsen weiterrutscht, ist aber echte Physik: Sie ist träge und will in Bewegung bleiben.' });
+  // Karte der Raumstation (issflug): Advent-Satz steht direkt in himmel.js, das erst später lädt
+  document.addEventListener('DOMContentLoaded', () => typeof KINDER !== 'undefined' && Object.assign(KINDER, {
+    saug: 'Der Saugroboter hat einen Weihnachtsstrumpf erwischt. Socken und Kabel bleiben oft in seinen Bürsten hängen.',
+    astrobee: 'Dieser Würfel fliegt auf der Raumstation herum. Hier übt er auf einem Luftkissen-Tisch, im Advent mit Mütze. Wenn er bremst, rutscht die Mütze weiter. Das nennt man Trägheit.',
+    issflug: 'Der helle Punkt ist die Raumstation. Auch dort oben feiern die Astronautinnen und Astronauten Weihnachten und hängen Strümpfe auf.',
+  }));
+}

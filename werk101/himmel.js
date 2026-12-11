@@ -311,10 +311,10 @@ registerRunner({
     if (d > 0) { ctx.save(); ctx.globalAlpha = d; issNah(p.x, p.y); ctx.restore(); }
   },
   robot: { id: 'issflug', name: 'Raumstation am Abendhimmel', bereich: 'Raumfahrt', aera: 'seit 1998', typ: 'Internationale Raumstation ISS',
-    fakt: 'Die Internationale Raumstation umrundet die Erde in etwa 90 Minuten. Abends sieht man sie als hellen Punkt, der nicht blinkt und gleichmäßig über den Himmel zieht. An Bord arbeiten ein großer Roboterarm und kleine fliegende Würfelroboter.',
+    fakt: 'Die Internationale Raumstation umrundet die Erde in etwa 90 Minuten. Abends sieht man sie als hellen Punkt, der nicht blinkt und gleichmäßig über den Himmel zieht. An Bord arbeiten ein großer Roboterarm und kleine fliegende Würfelroboter.' + (ADVENT.lichter ? ' Zu Weihnachten hängen die Crews an Bord seit vielen Jahren Strümpfe auf und tragen Weihnachtsmützen. 2023 waren die Strümpfe einfach graue und schwarze Thermosocken.' : ''),
     echt: 'Echt, nur viel langsamer: In echt dauert ein Überflug einige Minuten. Flugzeuge blinken, die Raumstation nicht.',
     note: 'Zieht ab und zu als heller Punkt vorbei, nur bei „Abend“.', color: '#ffffff',
-    quelle: 'https://en.wikipedia.org/wiki/International_Space_Station',
+    quelle: ADVENT.lichter ? 'https://www.space.com/international-space-station-astronauts-stockings-menorah-holidays' : 'https://en.wikipedia.org/wiki/International_Space_Station',
     box: () => { const p = abend() && issPos(state.g); return p ? [p.x - 40, p.y - 30, 80, 60] : HIDE; } },
 });
 

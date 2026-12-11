@@ -288,3 +288,7 @@ registerRoom({
   - Gerechnet wird nach dem Laden in Stücken im Hintergrund (`tsStart`, etwa 0,5 s), bis dahin steht das Auto und der Bildschirm zeigt „MPC rechnet …“. `tools/check.py` wartet auf `TS_FAHRT`.
   - Bild: Testfläche schräg von vorn (`tsBoden`) mit Auto (Vorbild MuSHR, Laserscanner, Kamera) und zwei roten Bällen; großer Bildschirm (`tsSchirm`) im Stil der MuJoCo-Ansicht aus mpc_python mit Sollweg blau, Vorhersage grün, Hindernissen rot und Messwerten (Tempo, Lenkung, Beschleunigung, echte Rechenzeit, Abstand, Kurs, RMSE, Ausweichen). Leitstand mit Ingenieurin, Laptop und Not-Aus. Nachts geschlossen (`ZU.teststrecke`).
 
+- Weihnachten in anderen Räumen (11. Dezember 2026, Version 20261211a), aktiv mit `ADVENT.lichter` (1. Advent bis 6. Januar):
+  - Helfer `muetze(x, y, face, s)` in kit.js (Kopfmitte, Zipfel nach hinten).
+  - Sendeturm: Moderatorin mit Mütze, Lichterkette an der Traverse (immer an, Studio), kleine Kette ums Kamerastativ. Kantine: Socke mit weißem Rand = Weihnachtsstrumpf. Wohnen: Socke im Riesenkarton mit Schleife. Satelliten-Werkstatt: Würfelroboter mit Mütze, die beim Abbremsen weiterrutscht (Trägheit, auf der Karte als ausgedacht markiert). Abendhimmel: Karte der Raumstation mit Strümpfen der Crews (2023 Thermosocken, Quelle space.com).
+  - Karten-Notizen und Kindertexte dafür gesammelt am Ende von rooms/markt.js; die Raumstation-Karte direkt in himmel.js, weil es nach markt.js lädt.

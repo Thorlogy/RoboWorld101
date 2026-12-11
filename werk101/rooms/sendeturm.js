@@ -118,6 +118,8 @@ function drawNews(f) {
   // Lichttraverse mit Scheinwerfern
   line(0, 20, RW, 20, '#5d6064', 5);
   for (const x of [60, 150, 420, 540]) { line(x, 20, x, 32, '#5d6064', 2); box(x - 9, 30, 18, 14, '#3b3d40', 2, 1.2); ctx.fillStyle = 'rgba(255,240,200,0.06)'; ctx.beginPath(); ctx.moveTo(x - 8, 44); ctx.lineTo(x + 8, 44); ctx.lineTo(x + 60, 360); ctx.lineTo(x - 60, 360); ctx.closePath(); ctx.fill(); }
+  // Advent: Lichterkette an der Traverse (Studio, also immer an)
+  if (ADVENT.lichter) for (let k = 0; k < 4; k++) mkKette(k * 160, 22, (k + 1) * 160, 22, 12, 20, true, k * 8);
   // Rotes Licht „Auf Sendung“
   box(40, 74, 110, 22, '#3a1a18', 3, 1.5); text('AUF SENDUNG', 95, 89, 11, Object.assign({ align: 'center', color: f % 20 < 14 ? '#ff6a5a' : '#8a3a32' }, NW_MONO));
   // Boden
@@ -145,7 +147,8 @@ function drawNews(f) {
 
   // Moderatorin hinter dem Tisch
   withAlpha('moderatorin', () => {
-    person({ x: 110, face: 1, shirt: '#2f5880', pants: '#3b3d40', hair: '#7a4a2a', hand: { x: 130 + 3 * Math.sin(f * TAU / 20), y: 288 } });
+    const p = person({ x: 110, face: 1, shirt: '#2f5880', pants: '#3b3d40', hair: '#7a4a2a', hand: { x: 130 + 3 * Math.sin(f * TAU / 20), y: 288 } });
+    if (ADVENT.lichter) muetze(p.head.x, p.head.y, 1);
   });
   box(30, 284, 170, 76, '#c9ccc8', 2, 2); box(30, 284, 170, 10, '#f0b429', 0, 1.5);
   text('NACHRICHTEN', 115, 330, 15, { family: '"Saira Condensed", sans-serif', weight: 700, align: 'center' });
@@ -157,6 +160,8 @@ function drawNews(f) {
     const x = nwKamX(f), tilt = 0.08 * Math.sin(f * TAU / 60);
     box(x - 20, 330, 40, 22, '#3b3d40', 3, 1.5); circle(x - 12, 352, 4, '#5d6064', INK, 1); circle(x + 12, 352, 4, '#5d6064', INK, 1);
     line(x, 330, x, 262, '#8a8f94', 7); line(x, 330, x, 262, INK, 1);
+    // Advent: kleine Lichterkette ums Stativ
+    if (ADVENT.lichter) for (let k = 0; k < 6; k++) { const y = 324 - k * 11, dx = k % 2 ? 4 : -4; line(x - dx, y, x + dx, y - 11, '#2f3a2c', 1); mkBirne(x + dx, y - 11, k, true, true, 2.4); }
     ctx.save(); ctx.translate(x, 256); ctx.rotate(tilt);
     box(-28, -14, 46, 26, '#1f2124', 3, 1.5); box(-40, -10, 14, 18, '#3b3d40', 2, 1.2); circle(-40, -1, 6, '#7fd3ff', INK, 1);
     box(10, -24, 18, 12, '#23384d', 1, 1); circle(14, -4, 2.4, f % 20 < 14 ? '#ff6a5a' : '#8a3a32', null);

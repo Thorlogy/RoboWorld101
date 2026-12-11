@@ -128,6 +128,7 @@ function drawKantine(f0) {
     ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3, 10 - pull * 0.09); ctx.lineCap = 'round'; ctx.stroke();
     ctx.strokeStyle = '#c94040'; ctx.lineWidth = Math.max(1.5, 7 - pull * 0.09); ctx.stroke();
     ctx.setLineDash([3, 4]); ctx.strokeStyle = '#f3efe4'; ctx.lineWidth = Math.max(1, 5 - pull * 0.08); ctx.stroke(); ctx.setLineDash([]);
+    if (ADVENT.lichter) { box(404, 350, 13, 13, '#f3f1ea', 5, 1.2); circle(407, 352, 1.4, '#d6d3cb', null); circle(413, 358, 1.4, '#d6d3cb', null); }   // Advent: weißer Rand, ein Weihnachtsstrumpf
     box(sx - 17, 347, 34, 12, '#2e3033', 5);
     box(sx - 9, 344, 18, 5, '#4a4d52', 2);
     circle(sx + 9, 353, 2, f0 % 10 < 5 ? '#7fe08a' : '#2d5b33', null);

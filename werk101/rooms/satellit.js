@@ -82,6 +82,8 @@ function drawSatellit(f) {
     box(x - 14, 266, 28, 24, '#f3f1ea', 3, 1.5);
     box(x - 12, 270, 5, 16, '#d9542b', 1, 1); box(x + 7, 270, 5, 16, '#d9542b', 1, 1);
     circle(x, 278, 3, '#23384d', INK, 1); circle(x + 9, 268, 1.5, f % 6 < 3 ? '#7fe08a' : '#2d5b33', null);
+    // Advent: Mütze, die beim Abbremsen ein Stück weiterrutscht (Trägheit)
+    if (ADVENT.lichter) muetze(x + 3 * Math.sin(TAU * f / 60), 271, 1, 0.7);
   });
   withAlpha('technik', () => {
     const p = person({ x: 196, face: 1, shirt: '#f3f1ea', pants: '#f3f1ea', hat: '#f3f1ea', skin: '#e2b48f', hand: { x: 214, y: 290 } });
@@ -112,7 +114,7 @@ registerRoom({
       echt: 'Echt. Auf der Erde können sie nicht fliegen. Deshalb gleiten sie zum Testen auf einem Luftkissen über einen glatten Granittisch, fast ohne Reibung.',
       note: 'Gleitet hin und her, ohne den Tisch zu berühren.', color: '#f3f1ea',
       quelle: 'https://en.wikipedia.org/wiki/Astrobee',
-      box: () => [AX + 226, AY + 260, 104, 54] },
+      box: () => ADVENT.lichter ? [AX + 226, AY + 250, 104, 64] : [AX + 226, AY + 260, 104, 54] },
     { id: 'mondhebel', name: 'Hebel an der Wand', bereich: 'Raumfahrt', aera: 'geheim', typ: 'Kleiner Kasten ohne Schild',
       fakt: 'Von der Erde bis zum Mond sind es im Mittel rund 384.000 Kilometer. Die Astronauten von Apollo 11 brauchten 1969 etwa drei Tage für den Weg.',
       echt: 'Erfunden. Teleportieren kann man Menschen und Roboter nicht. Dieser Hebel bringt dich trotzdem sofort zum Mond.',
