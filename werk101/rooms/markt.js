@@ -68,6 +68,13 @@ if (ADVENT.lichter) registerRunner({
 });
 
 /* ---------- Weihnachtsmarkt ---------- */
+// Tag im Dezember für den Adventskalender: im Januar sind alle Türchen offen, sonst keins. Testen mit ?tag=17
+function kalTag() {
+  const q = parseInt(new URLSearchParams(location.search).get('tag'), 10);
+  if (q >= 1 && q <= 31) return q;
+  const d = new Date();
+  return d.getMonth() === 11 ? d.getDate() : d.getMonth() === 0 ? 31 : 0;
+}
 if (ADVENT.markt) {
   const MK = roomOf('markt'), MKX = rx(MK.c), MKY = ry(MK.r);
   const MK_ZU = () => typeof istZu === 'function' && istZu('markt');
@@ -269,16 +276,91 @@ if (ADVENT.markt) {
     if (z.auf === 'kind') mkCrepeGefaltet(501, 304, z.a);
   }
 
+  /* --- Adventskalender: 12 Kästchen (13. bis 24. Dezember) an einem Seil über dem Markt; eine Drohne öffnet das Türchen vom Tag --- */
+  const KAL_ERST = 13, KAL_N = 12, KAL_SEIL = { x0: 8, x1: 632, y: 46, durch: 18 }, KAL_W = 28;
+  const KAL_FARBEN = ['#b8322a', '#2f6b44', '#c9a845'];
+  const kalSeilY = x => { const t = (x - KAL_SEIL.x0) / (KAL_SEIL.x1 - KAL_SEIL.x0); return KAL_SEIL.y + KAL_SEIL.durch * 4 * t * (1 - t); };
+  const kalX = i => 62 + i * 47.2;                       // Mitte des Kästchens
+  const kalY = i => Math.round(kalSeilY(kalX(i))) + 8;   // Oberkante des Kästchens
+  const KAL_HEIM = { x: 504, y: 138 };                   // Landeplatz auf dem Giebel der Crêpe-Bude
+  // Tür von Tag i: 0 = zu, 1 = offen
+  function kalTuer(i, g, tag) {
+    const n = KAL_ERST + i;
+    if (n < tag) return 1;
+    if (n > tag) return 0;
+    return seg(g, 196, 210) - seg(g, 384, 398);           // heute: Drohne öffnet und schließt wieder
+  }
+  function kalDrohnePos(g, i) {
+    if (i < 0) return { x: KAL_HEIM.x, y: KAL_HEIM.y, fliegt: false };
+    const hoch = { x: KAL_HEIM.x, y: 118 }, vor = { x: kalX(i) + 18, y: kalY(i) + KAL_W + 28 }, ziel = { x: kalX(i) + 2, y: kalY(i) + KAL_W + 11 };   // schwebt unter dem Kästchen
+    if (g < 60) return { ...KAL_HEIM, fliegt: false };
+    if (g < 84) return { ...mix(KAL_HEIM, hoch, ease(seg(g, 60, 84))), fliegt: true };
+    if (g < 170) return { ...mix(hoch, vor, ease(seg(g, 84, 170))), fliegt: true };
+    if (g < 190) return { ...mix(vor, ziel, ease(seg(g, 170, 190))), fliegt: true };
+    if (g < 400) return { x: ziel.x, y: ziel.y + 2 * Math.sin(g * 0.3), fliegt: true };
+    if (g < 420) return { ...mix(ziel, vor, ease(seg(g, 400, 420))), fliegt: true };
+    if (g < 456) return { ...mix(vor, hoch, ease(seg(g, 420, 456))), fliegt: true };
+    if (g < 472) return { ...mix(hoch, KAL_HEIM, ease(seg(g, 456, 472))), fliegt: true };
+    return { ...KAL_HEIM, fliegt: false };
+  }
+  function kalStern(x, y, r, farbe) {
+    ctx.beginPath();
+    for (let k = 0; k < 10; k++) { const rr = k % 2 ? r * 0.45 : r, a = -Math.PI / 2 + k * Math.PI / 5; ctx.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); }
+    ctx.closePath(); paint(farbe, INK, 1);
+  }
+  function kalMasten() {
+    for (const x of [KAL_SEIL.x0, KAL_SEIL.x1]) { box(x - 3, KAL_SEIL.y - 6, 6, 384 - KAL_SEIL.y + 6, '#6b5a48', 1, 1.5); circle(x, KAL_SEIL.y - 6, 4, '#7a5236', INK, 1.2); }
+  }
+  function kalGirlande(g, tag) {
+    ctx.strokeStyle = '#2f3a2c'; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (let x = KAL_SEIL.x0; x <= KAL_SEIL.x1; x += 8) x === KAL_SEIL.x0 ? ctx.moveTo(x, kalSeilY(x)) : ctx.lineTo(x, kalSeilY(x));
+    ctx.stroke();
+    for (let i = 0; i < KAL_N; i++) {
+      const x = kalX(i), y = kalY(i), x0 = x - KAL_W / 2, offen = kalTuer(i, g, tag);
+      line(x, kalSeilY(x), x, y, INK, 1);
+      box(x0, y, KAL_W, KAL_W, KAL_FARBEN[i % 3], 2, 1.5);
+      if (offen > 0) {
+        // Innenraum mit Stern, die Tür klappt nach links auf
+        box(x0 + 3, y + 3, KAL_W - 6, KAL_W - 6, '#2a2723', 1, 1);
+        kalStern(x, y + KAL_W / 2 + 4 - 6 * offen, 6, '#ffd23f');
+        const w = (KAL_W - 6) * Math.cos(offen * Math.PI * 0.45);
+        ctx.beginPath(); ctx.moveTo(x0 + 3, y + 3); ctx.lineTo(x0 + 3 + w, y + 3 + 3 * offen); ctx.lineTo(x0 + 3 + w, y + KAL_W - 3 + 3 * offen); ctx.lineTo(x0 + 3, y + KAL_W - 3); ctx.closePath();
+        paint('#f3efe4', INK, 1);
+      } else {
+        box(x0 + 3, y + 3, KAL_W - 6, KAL_W - 6, '#f3efe4', 1, 1);
+        text(String(KAL_ERST + i), x, y + KAL_W / 2 + 4, 11, { family: '"IBM Plex Mono", monospace', weight: 500, align: 'center', color: INK });
+      }
+    }
+  }
+  function kalDrohne(g, i) {
+    const p = kalDrohnePos(g, i), spin = p.fliegt ? g * 1.7 : 0;
+    box(KAL_HEIM.x - 12, KAL_HEIM.y + 6, 24, 5, '#5d6064', 1, 1.2);   // Landeplatte
+    const x = p.x, y = p.y;
+    line(x - 13, y - 2, x + 13, y - 2, '#3b3d40', 2.5);
+    for (const dx of [-13, 13]) {
+      line(x + dx, y - 2, x + dx, y - 5, INK, 1.5);
+      const b = p.fliegt ? 9 * Math.abs(Math.cos(spin + dx)) + 3 : 9;
+      ctx.beginPath(); ctx.ellipse(x + dx, y - 6, b, 1.6, 0, 0, TAU); paint(p.fliegt ? 'rgba(160,170,180,0.6)' : '#8a8f94', INK, 0.8);
+    }
+    box(x - 7, y - 3, 14, 8, '#e6e3da', 2, 1.2);
+    circle(x + 4, y + 1, 1.5, p.fliegt ? '#7fe08a' : '#4a4d50', null);
+    line(x - 5, y + 5, x - 7, y + 8, INK, 1.2); line(x + 5, y + 5, x + 7, y + 8, INK, 1.2);   // Kufen
+  }
+
+  const kalHeute = () => { const t = kalTag(); return t >= KAL_ERST && t < KAL_ERST + KAL_N && !MK_ZU() ? t - KAL_ERST : -1; };
   function drawMarkt(f) {
-    const zu = MK_ZU(), an = mkLichterAn(), g = zu ? 0 : state.g;
+    const zu = MK_ZU(), an = mkLichterAn(), g = zu ? 0 : state.g, tag = kalTag(), heute = kalHeute();
     // Kopfsteinpflaster
     ctx.fillStyle = '#a49d90'; ctx.fillRect(0, 384, RW, 24); line(0, 384, RW, 384, INK, 2);
     ctx.fillStyle = 'rgba(42,39,35,0.18)'; for (let x = 6; x < RW; x += 18) ctx.fillRect(x, 390 + (x % 36 ? 0 : 6), 10, 2);
-    text('WEIHNACHTSMARKT', RW / 2, 70, 30, { family: '"Saira Condensed", sans-serif', weight: 700, align: 'center', color: 'rgba(42,39,35,0.15)' });
+    text('WEIHNACHTSMARKT', RW / 2, 32, 30, { family: '"Saira Condensed", sans-serif', weight: 700, align: 'center', color: 'rgba(42,39,35,0.15)' });
+    kalMasten();
     mkBaum(an);
     drawGluehwein(f, zu);
     drawCrepe(g, f, zu);
     withAlpha('marktbaum', () => { mkBudenLichter(GL, an, 0); mkBudenLichter(CR, an, 3); });
+    withAlpha('adventskalender', () => kalGirlande(heute >= 0 ? g : 0, tag));
+    withAlpha('adventsdrohne', () => kalDrohne(g, heute));
   }
   function glowMarkt() {
     if (!mkLichterAn()) return;
@@ -288,8 +370,20 @@ if (ADVENT.markt) {
   }
 
   registerRoom({
-    key: 'markt', name: 'Weihnachtsmarkt', level: 'Außengelände', hitOrder: ['gluehweinrobo', 'crepeautomat', 'marktbaum'], draw: drawMarkt, glow: glowMarkt,
+    key: 'markt', name: 'Weihnachtsmarkt', level: 'Außengelände', hitOrder: ['adventsdrohne', 'adventskalender', 'gluehweinrobo', 'crepeautomat', 'marktbaum'], draw: drawMarkt, glow: glowMarkt,
     robots: [
+      { id: 'adventskalender', name: 'Adventskalender', bereich: 'Advent', aera: '13. bis 24. Dezember', typ: '12 Kästchen an einem Seil', color: '#b8322a',
+        fakt: 'Jeden Tag geht ein Türchen auf. Dahinter steckt ein Roboter, den es hier in RoboWorld gibt, mit einem Satz dazu und einem Weg zu ihm hin. Klick auf die Karte öffnet den Kalender.',
+        echt: 'Die Roboter hinter den Türchen sind echt, ihre Karten haben Quellen. Der Kalender selbst ist ein Spaß für die Adventszeit.',
+        note: 'Türchen von morgen bleiben zu, auch wenn man drückt.',
+        onSelect: () => window.openAdventskalender && window.openAdventskalender(),
+        box: () => [MKX + 40, MKY + 50, 560, 70] },
+      { id: 'adventsdrohne', name: 'Kalender-Drohne', bereich: 'Advent', aera: 'ausgedacht', typ: 'kleine Drohne für drinnen', color: '#e6e3da',
+        fakt: 'Kleine Drohnen mit vier Propellern können auf der Stelle schweben. Sie messen dafür viele Male pro Sekunde, wie sie in der Luft liegen, und drehen jeden Propeller ein bisschen schneller oder langsamer.',
+        echt: 'Schweben auf der Stelle ist echt. Dass eine Drohne Adventstürchen öffnet, ist ausgedacht. Sie macht das Türchen am Ende wieder zu, damit sie es in der nächsten Runde wieder öffnen kann.',
+        note: 'Wartet auf dem Dach der Crêpe-Bude. Nachts ist der Markt zu, dann bleibt sie unten.',
+        quelle: 'https://de.wikipedia.org/wiki/Quadrocopter',
+        box: () => { const p = kalDrohnePos(MK_ZU() ? 0 : state.g, kalHeute()); return [MKX + p.x - 18, MKY + p.y - 12, 36, 24]; } },
       { id: 'gluehweinrobo', name: 'Glühwein-Roboter', bereich: 'Service', aera: 'seit 2023', typ: 'Ausschankstation mit Roboterarm', color: '#e6e3da',
         fakt: 'Vorbild ist der Stand des Oberlab, einer offenen Werkstatt aus dem Landkreis Miesbach. Seit 2023 schenkt dort auf den Weihnachtsmärkten in Gmund und Holzkirchen ein Roboter aus. Die leere Tasse steht auf einer Waage. Ein Ventil öffnet sich, und der Glühwein fließt, bis die Tasse voll ist. Ein Leuchtring zeigt den Füllstand. Dann holt der Roboter die Tasse und schiebt sie nach vorn, mit kleiner Lichtshow. Der Glühwein ist etwa 70 Grad heiß und zäh, deshalb brauchen die Pumpen besondere, lebensmittelechte Teile.',
         echt: 'Echt. Wie der Roboter dort genau aussieht und wer die leeren Tassen hinstellt, ist hier frei gezeichnet. Auch Bosch hat auf dem Stuttgarter Weihnachtsmarkt schon einen Roboter mit Weihnachtsmütze Glühwein und Punsch ausschenken lassen.',
@@ -314,7 +408,89 @@ if (ADVENT.markt) {
     gluehweinrobo: 'Die Tasse steht auf einer Waage. Wenn sie voll ist, holt der Roboterarm sie und reicht sie über die Theke. Für Kinder gibt es Kinderpunsch ohne Alkohol.',
     crepeautomat: 'Dieser Automat dreht sich wie ein Plattenspieler und backt dabei einen ganz dünnen Pfannkuchen. Füllen und falten muss noch ein Mensch.',
     marktbaum: 'Die Lichter gehen von allein an, wenn es dunkel wird. Ein kleiner Lichtsensor merkt das.',
+    adventskalender: 'Vom 13. bis 24. Dezember geht jeden Tag ein Türchen auf. Dahinter wartet ein echter Roboter aus RoboWorld.',
+    adventsdrohne: 'Diese kleine Drohne fliegt jeden Tag zum Türchen vom Tag und macht es auf. Das ist ausgedacht, schweben können solche Drohnen aber wirklich.',
   }));
+
+  /* --- Kalender-Fenster: 12 Türchen, dahinter je ein Roboter aus RoboWorld (Text aus kinder.js, sonst aus der Karte) --- */
+  const KAL_TUEREN = [
+    { tag: 13, titel: 'Süßes im Sekundentakt', id: 'delta' },
+    { tag: 14, titel: 'Ein Mars-Rover, der auf der Erde bleibt', id: 'marsrover' },
+    { tag: 15, titel: 'Jedes Päckchen auf die richtige Rutsche', id: 'sortier' },
+    { tag: 16, titel: 'Schnee auf dem Weg? Kein Problem', id: 'schneeraeumer', vor: () => typeof setWetter === 'function' && setWetter('schnee') },
+    { tag: 17, titel: 'Tauchen, wo es stockdunkel ist', id: 'd2' },
+    { tag: 18, titel: 'Die Kuh entscheidet selbst', id: 'melk' },
+    { tag: 19, titel: 'Ein Päckchen an der Leine', id: 'wing' },
+    { tag: 20, titel: 'Weihnachten ganz weit oben', id: 'issflug' },
+    { tag: 21, titel: 'Der kürzeste Tag des Jahres', id: 'maximo' },
+    { tag: 22, titel: 'Das Regal kommt angefahren', id: 'regal' },
+    { tag: 23, titel: 'Besuch per Bildschirm', id: 'tele' },
+    { tag: 24, titel: 'Frohe Weihnachten!', id: 'marktbaum' },
+  ];
+  document.addEventListener('DOMContentLoaded', () => {
+    const css = document.createElement('style');
+    css.textContent = `.kalender{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:calc(100% - 40px);overflow-y:auto;background:#f3efe4;border:3px solid #2a2723;box-shadow:8px 8px 0 #2a2723;padding:14px;z-index:30;font:400 14px "IBM Plex Sans",sans-serif;color:#2a2723}
+.kalender[hidden]{display:none}.kalender header{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+.kalender header b{font:700 20px "Saira Condensed",sans-serif;letter-spacing:.04em}.kalender button{font:500 12px "IBM Plex Mono",monospace;background:#f3efe4;border:2px solid #2a2723;cursor:pointer;padding:3px 10px;color:#2a2723}
+.kalender .tueren{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 12px}.kalender .tueren button{aspect-ratio:1;font:700 20px "Saira Condensed",sans-serif;padding:0;position:relative}
+.kalender .tueren button:disabled{cursor:default;opacity:.45}.kalender .tueren .auf{background:#2a2723;color:#ffd23f}.kalender .tueren .gesehen::after{content:"★";position:absolute;right:3px;top:0;font-size:11px;color:#c9a845}
+.kalender .tueren .aktiv{outline:3px solid #b8322a;outline-offset:1px}.kalender .inhalt{border-top:2px solid #2a2723;padding-top:10px;min-height:60px}
+.kalender h3{font:700 18px "Saira Condensed",sans-serif;margin:0 0 2px}.kalender .wer{font:500 12px "IBM Plex Mono",monospace;margin:0 0 6px}.kalender p{margin:0 0 8px;line-height:1.4}`;
+    document.head.appendChild(css);
+    const box = document.createElement('section'); box.className = 'kalender'; box.hidden = true; box.setAttribute('aria-label', 'Adventskalender');
+    box.innerHTML = '<header><b>ADVENTSKALENDER</b><button type="button">Schließen</button></header><div class="tueren"></div><div class="inhalt"></div>';
+    document.body.appendChild(box);
+    const raster = box.querySelector('.tueren'), inhalt = box.querySelector('.inhalt');
+    const SPEICHER = 'werk101-kalender';
+    let gesehen = [];
+    try { gesehen = JSON.parse(localStorage.getItem(SPEICHER) || '[]'); if (!Array.isArray(gesehen)) gesehen = []; } catch (e) { gesehen = []; }
+    const merken = n => { if (gesehen.includes(n)) return; gesehen.push(n); try { localStorage.setItem(SPEICHER, JSON.stringify(gesehen)); } catch (e) {} };
+    function zeige(t) {
+      merken(t.tag); baue(t.tag);
+      const r = typeof byId !== 'undefined' && byId[t.id];
+      inhalt.textContent = '';
+      const h = document.createElement('h3'); h.textContent = t.tag + '. Dezember: ' + t.titel;
+      const w = document.createElement('div'); w.className = 'wer'; w.textContent = r ? r.name : '';
+      const p = document.createElement('p'); p.textContent = (typeof KINDER !== 'undefined' && KINDER[t.id]) || (r && r.fakt) || '';
+      inhalt.append(h, w, p);
+      if (r) {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Hingehen →';
+        b.addEventListener('click', () => { box.hidden = true; if (t.vor) t.vor(); select(t.id, true); });
+        inhalt.appendChild(b);
+      }
+    }
+    function baue(aktiv) {
+      const tag = kalTag();
+      raster.textContent = '';
+      for (const t of KAL_TUEREN) {
+        const b = document.createElement('button'); b.type = 'button';
+        const auf = t.tag <= tag;
+        b.textContent = t.tag; b.disabled = !auf;
+        b.setAttribute('aria-label', t.tag + '. Dezember' + (auf ? '' : ', noch zu'));
+        if (auf) b.classList.add('auf');
+        if (gesehen.includes(t.tag)) b.classList.add('gesehen');
+        if (t.tag === aktiv) b.classList.add('aktiv');
+        if (auf) b.addEventListener('click', () => zeige(t));
+        raster.appendChild(b);
+      }
+    }
+    function oeffnen() {
+      const tag = kalTag(), heute = KAL_TUEREN.find(t => t.tag === tag);
+      baue(0);
+      if (heute) zeige(heute);
+      else {
+        inhalt.textContent = '';
+        const p = document.createElement('p');
+        p.textContent = tag < KAL_TUEREN[0].tag ? 'Das erste Türchen geht am 13. Dezember auf. Bis dahin bleiben alle zu.' : 'Alle Türchen sind offen. Klick auf eine Zahl, um nachzuschauen.';
+        inhalt.appendChild(p);
+      }
+      box.hidden = false;
+    }
+    const close = () => { box.hidden = true; };
+    box.querySelector('header button').addEventListener('click', close);
+    box.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); });
+    window.openAdventskalender = oeffnen;
+  });
 }
 document.addEventListener('DOMContentLoaded', () => typeof KINDER !== 'undefined' && ADVENT.lichter && Object.assign(KINDER, {
   hauslichter: 'Im Advent hängen an allen Häusern Lichterketten. Sie gehen an, wenn es dunkel wird, und spät am Abend wieder aus.',
