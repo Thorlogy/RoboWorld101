@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-12',
+    titel: 'Roboter-Team übt für die Höhlen auf dem Mars',
+    text: 'Forschende der Universität Würzburg planen ein ganzes Team aus Robotern, das einmal riesige Schluchten und Höhlen auf dem Mars erkunden soll. Damit die Roboter tief in einer Höhle noch Nachrichten schicken können, reichen kleine Funk-Stationen die Daten weiter wie bei einer Staffel. In einem Tunnel auf der Zugspitze haben sie das mit einem fahrenden Roboter ausprobiert, bis zum Mars ist es aber noch ein weiter Weg.',
+    stand: 'Test',
+    quellen: ['https://www.informatik.uni-wuerzburg.de/en/space-technology/projects/active/vamex3-marssymphony/', 'https://www.scinexx.de/news/technik/roboter-schwarm-soll-auf-dem-mars-nach-leben-suchen/'],
+    figur: 'rover', hintergrund: 'weltraum', bewegung: 'fahren', werk: 'marsrover',
+  },
+  {
     datum: '2026-12-10',
     titel: 'Roboter findet seinen Weg ohne GPS',
     text: 'Forschende am MIT in den USA haben Robotern beigebracht, ohne GPS herauszufinden, wo sie gerade sind. Der Roboter vergleicht, was seine Kamera am Boden sieht, mit einem Luftbild von oben, so wie wenn du mit einer Karte deinen Platz suchst. Fahrende Roboter haben das in einem Park, auf einem Campus und in einem Lager im Wald ausprobiert und wussten danach auf wenige Meter genau, wo sie stehen.',
