@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-13',
+    titel: 'Taumelkäfer zeigen Robotern, wie man blitzschnell abtaucht',
+    text: 'Taumelkäfer sind winzige Käfer, die auf dem Wasser herumflitzen und in weniger als einer Zehntelsekunde untertauchen können. Forschende der Cornell University in den USA haben mit einer superschnellen Kamera entdeckt, wie das geht: Der Käfer knickt seinen Hinterleib um etwa 30 Grad ab. Ein Roboter-Käfer, achtmal so groß wie das echte Tier, konnte mit diesem Trick im Labor ebenfalls abtauchen.',
+    stand: 'Forschung',
+    quellen: ['https://news.cornell.edu/stories/2026/12/aquatic-beetles-bend-down-speed-diving-inspire-robots', 'https://www.popsci.com/technology/fast-swimming-beetle-robot/'],
+    figur: 'tauchroboter', hintergrund: 'labor', bewegung: 'schwimmen',
+  },
+  {
     datum: '2026-12-12',
     titel: 'Roboter-Team übt für die Höhlen auf dem Mars',
     text: 'Forschende der Universität Würzburg planen ein ganzes Team aus Robotern, das einmal riesige Schluchten und Höhlen auf dem Mars erkunden soll. Damit die Roboter tief in einer Höhle noch Nachrichten schicken können, reichen kleine Funk-Stationen die Daten weiter wie bei einer Staffel. In einem Tunnel auf der Zugspitze haben sie das mit einem fahrenden Roboter ausprobiert, bis zum Mars ist es aber noch ein weiter Weg.',
