@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-15',
+    titel: 'Biegsame Flossen für Roboter-Boote, die mit Wellen fahren',
+    text: 'Manche Roboter-Boote fahren ohne Motor übers Meer: Die Wellen heben und senken sie, und Flossen unter dem Boot schlagen dabei auf und ab und schieben es nach vorn. Forschende der University of Michigan in den USA haben im Labor kleine Flossen mit einem biegsamen Ende getestet, ähnlich wie bei einem Delfin. Sie schoben mit derselben Energie besser als steife Flossen, auf dem Meer wurde das aber noch nicht getestet.',
+    stand: 'Forschung',
+    quellen: ['https://newatlas.com/marine/university-michigan-flexible-fin-wave-propulsion-usv', 'https://arxiv.org/pdf/2608.06561'],
+    figur: 'tauchroboter', hintergrund: 'labor', bewegung: 'schwimmen',
+  },
+  {
     datum: '2026-12-13',
     titel: 'Taumelkäfer zeigen Robotern, wie man blitzschnell abtaucht',
     text: 'Taumelkäfer sind winzige Käfer, die auf dem Wasser herumflitzen und in weniger als einer Zehntelsekunde untertauchen können. Forschende der Cornell University in den USA haben mit einer superschnellen Kamera entdeckt, wie das geht: Der Käfer knickt seinen Hinterleib um etwa 30 Grad ab. Ein Roboter-Käfer, achtmal so groß wie das echte Tier, konnte mit diesem Trick im Labor ebenfalls abtauchen.',
