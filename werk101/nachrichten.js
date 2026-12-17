@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-17',
+    titel: 'Menschenähnlicher Roboter spielt Tischtennis draußen',
+    text: 'Forschende der Universität Hongkong haben einem kleinen Roboter mit Armen und Beinen Tischtennis beigebracht. Er sieht den Ball nur mit Kameras an seinem eigenen Kopf und braucht keine Kameras im Raum, darum kann er sogar draußen spielen. Gelernt hat er die Schläge aus 400 Aufnahmen von echten Tischtennis-Bewegungen, gegen Profis hat er aber noch keine Chance.',
+    stand: 'Forschung',
+    quellen: ['https://spectrum.ieee.org/ping-pong-humanoid-robot', 'https://arxiv.org/html/2604.01158'],
+    figur: 'humanoid', hintergrund: 'feld', bewegung: 'stehen', werk: 'pingpong',
+  },
+  {
     datum: '2026-12-15',
     titel: 'Biegsame Flossen für Roboter-Boote, die mit Wellen fahren',
     text: 'Manche Roboter-Boote fahren ohne Motor übers Meer: Die Wellen heben und senken sie, und Flossen unter dem Boot schlagen dabei auf und ab und schieben es nach vorn. Forschende der University of Michigan in den USA haben im Labor kleine Flossen mit einem biegsamen Ende getestet, ähnlich wie bei einem Delfin. Sie schoben mit derselben Energie besser als steife Flossen, auf dem Meer wurde das aber noch nicht getestet.',
