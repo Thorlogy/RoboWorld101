@@ -457,3 +457,81 @@ registerRunner({
     quelle: 'https://en.wikipedia.org/wiki/Transrapid',
     box: () => { const h = mgX(state.g); return [h - MG_N * (MG_CAR + 10), MG_Y - 70, MG_N * (MG_CAR + 10), 96]; } },
 });
+
+/* ---------- Weihnachtsspaß: Roboter-Weihnachtsmann im Schlitten mit drei Roboter-Rentieren ----------
+   Nur vom 1. Advent bis einschließlich 25. Dezember, am 26. ist er verschwunden. Testen: ?schlitten=an oder ?schlitten=aus.
+   Vorbild: Weihnachtsvideo von Boston Dynamics (Dezember 2015), in dem drei vierbeinige Laufroboter einen Schlitten zogen – am Boden. */
+const SCHLITTEN = (() => {
+  const q = new URLSearchParams(location.search).get('schlitten');
+  if (q === 'an') return true;
+  if (q === 'aus') return false;
+  const d = new Date();
+  return ADVENT.markt && !(d.getMonth() === 11 && d.getDate() >= 26);
+})();
+// fliegt von rechts nach links hoch über den Häusern, eine Runde (40 s) für den ganzen Weg
+const slSchl = g => ({ x: lerp(6400, -4800, (g % RUN_P) / RUN_P), y: -330 + 10 * Math.sin(TAU * g / 160) });
+// Laufroboter mit vier Beinen, Kopf nach rechts; ph = Schrittphase (trappelt in der Luft weiter)
+function roboRentier(x, y, ph, rot) {
+  ctx.save(); ctx.translate(x, y);
+  // Beine: diagonal gegenüberliegende Paare im Takt, Knie nach hinten wie beim echten Vorbild
+  const beine = [[26, 0], [-26, 0.5], [22, 0.5], [-30, 0]];
+  beine.forEach(([bx, o], i) => {
+    const s = Math.sin(TAU * (ph + o));
+    const kx = bx + 6 + 4 * s, ky = 22, fx = bx + 10 * s, fy = 40 - 4 * Math.max(0, s);
+    const farbe = i < 2 ? '#3b3d40' : '#55585c';
+    limb(bx, 6, kx, ky, 5, farbe); limb(kx, ky, fx, fy, 4, farbe); circle(fx, fy, 3, '#2d2f33', INK, 1);
+  });
+  // Rumpf und Kopf mit Kamera vorn, Geweih aufgesteckt
+  box(-38, -10, 76, 20, '#a8763f', 6, 2);
+  box(-30, -6, 60, 6, '#8a5a32', 2, 1);
+  box(30, -16, 18, 14, '#a8763f', 4, 2);
+  box(42, -12, 6, 7, '#23384d', 1, 1);
+  for (const [ax, w] of [[34, 1], [40, -1]]) {
+    ctx.beginPath(); ctx.moveTo(ax, -16); ctx.lineTo(ax - 4 * w, -30); ctx.lineTo(ax - 10 * w, -36);
+    ctx.moveTo(ax - 4 * w, -30); ctx.lineTo(ax + 2 * w, -38);
+    ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.stroke(); ctx.strokeStyle = '#d8c4a0'; ctx.lineWidth = 2.5; ctx.stroke();
+  }
+  // Glöckchen am Geschirr, beim ersten Tier eine rote Lampe vorn
+  circle(10, 12, 4, '#f0b429', INK, 1.2);
+  if (rot) circle(50, -8, 4, '#e23b3b', INK, 1.2);
+  ctx.restore();
+}
+function drawSchlitten(p, g) {
+  ctx.save(); ctx.translate(p.x, p.y); ctx.scale(-1, 1);   // Zeichnung schaut nach rechts, fliegt nach links
+  const ph = (g % 12) / 12;
+  // Zugleinen vom Schlitten zu den Tieren
+  for (const rx2 of [150, 250, 350]) line(78, -14, rx2 - 30, -2, '#5a3d24', 2);
+  [150, 250, 350].forEach((rx2, i) => roboRentier(rx2, -4 + 3 * Math.sin(TAU * (ph + i / 3)), ph + i / 3, i === 2));
+  // Geschenkesack hinten
+  ctx.beginPath(); ctx.moveTo(-92, -20); ctx.quadraticCurveTo(-110, -60, -80, -76); ctx.quadraticCurveTo(-58, -82, -52, -56); ctx.lineTo(-56, -20); ctx.closePath(); paint('#a8763f', INK, 2);
+  box(-70, -96, 22, 22, '#5f9a4a', 2, 1.5); line(-59, -96, -59, -74, '#f0b429', 3);
+  // Weihnachtsmann-Roboter: Rumpf im roten Mantel, Kopf mit Anzeige, weißer Bart, Mütze
+  box(-46, -60, 40, 44, '#c62f2f', 8, 2); box(-46, -34, 40, 6, '#2a2723', 1, 1);
+  limb(-14, -50, 24, -30, 6, '#c62f2f'); circle(26, -30, 5, '#b9d0dc', INK, 1.5);   // Hand hält die Leinen
+  box(-40, -92, 30, 28, '#b9d0dc', 6, 2);
+  box(-30, -86, 18, 12, '#23384d', 3, 1.2); circle(-24, -80, 2, '#7fd3ff', null); circle(-17, -80, 2, '#7fd3ff', null);
+  ctx.beginPath(); ctx.moveTo(-40, -72); ctx.quadraticCurveTo(-26, -48, -10, -72); ctx.closePath(); paint('#f3f1ea', INK, 1.5);
+  muetze(-25, -88, 1, 0.9);
+  // Schlitten mit Kufen
+  ctx.beginPath(); ctx.moveTo(-100, -24); ctx.lineTo(70, -24); ctx.quadraticCurveTo(98, -24, 92, -48); ctx.quadraticCurveTo(84, -60, 74, -46);
+  ctx.quadraticCurveTo(78, 6, 40, 8); ctx.lineTo(-90, 8); ctx.quadraticCurveTo(-104, 0, -100, -24); ctx.closePath(); paint('#b8322c', INK, 2.5);
+  line(-88, -12, 60, -12, '#f0b429', 2);
+  for (const sx of [-70, 30]) line(sx, 8, sx, 24, INK, 3);
+  ctx.beginPath(); ctx.moveTo(-96, 24); ctx.lineTo(80, 24); ctx.quadraticCurveTo(104, 22, 100, 6); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke(); ctx.strokeStyle = '#d6d9dc'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.restore();
+}
+const schlittenBox = p => [p.x - 410, p.y - 100, 520, 145];
+if (SCHLITTEN) {
+  KINDER.schlitten = 'Das ist ein Weihnachtsspaß: Roboter-Rentiere können nicht fliegen. Aber 2015 haben drei echte Laufroboter mit vier Beinen wirklich einen Schlitten mit Geschenken gezogen, auf dem Boden.';
+  registerRunner({
+    room: 'strasse',
+    draw(g) { if (!regen()) withAlpha('schlitten', () => drawSchlitten(slSchl(g), g)); },
+    glow(g) { if (regen()) return; const p = slSchl(g); glow(p.x - 400, p.y - 8, 26, 'rgba(255,70,60,0.9)'); },
+    robot: { id: 'schlitten', name: 'Roboter-Rentiere mit Schlitten', bereich: 'Mobilität', aera: 'nur bis zum 25. Dezember', typ: 'Vierbeinige Laufroboter mit Geweih',
+      fakt: 'Im Dezember 2015 veröffentlichte die Firma Boston Dynamics aus den USA ein Weihnachtsvideo: Drei verkleidete Laufroboter vom Typ Spot zogen einen Schlitten mit dem Weihnachtsmann und Geschenken. Spot läuft auf vier Beinen und hält mit Kameras und Sensoren das Gleichgewicht.',
+      echt: 'Das Video von 2015 gab es wirklich, die Roboter liefen dabei aber auf dem Boden. Fliegen können Laufroboter nicht, und der Weihnachtsmann im Schlitten ist hier ein ausgedachter Roboter. Ab dem 26. Dezember ist der Schlitten wieder weg.',
+      note: 'Die Rentiere trappeln auch in der Luft mit den Beinen, das vordere hat eine rote Lampe.', color: '#b8322c',
+      quelle: 'https://techcrunch.com/2015/12/22/heres-a-video-of-boston-dynamics-awesome-big-dog-robot-pulling-santas-sleigh/',
+      box: () => (regen() ? HIDE : schlittenBox(slSchl(state.g))) },
+  });
+}
