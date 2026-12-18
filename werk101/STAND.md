@@ -74,6 +74,9 @@ index.html, kit.js, rooms/*.js, kinder.js, runners.js, himmel.js, welt.js, avata
 ## Erledigt 12.12.2026 (Version 20261212a)
 - Adventskalender am Weihnachtsmarkt (rooms/markt.js): 12 Kästchen (13.–24.12.) an einem Seil über dem Markt, Kalender-Drohne öffnet das Türchen vom Tag; Karte öffnet Kalender-Fenster mit Roboter hinter jedem Türchen und „Hingehen →“. Test: `?advent=an&tag=17`.
 
+## Erledigt 18.12.2026 (Version 20261218a)
+- Fliegender Schlitten (himmel.js, `schlitten`): Roboter-Weihnachtsmann mit drei vierbeinigen Roboter-Rentieren fliegt hoch über den Häusern von rechts nach links, vorderes Tier mit roter Lampe. Nur vom 1. Advent bis 25.12. (`SCHLITTEN`, Test `?schlitten=an/aus`), ab 26.12. nicht registriert. Vorbild: Weihnachtsvideo von Boston Dynamics 2015 (am Boden).
+
 ## Erkenntnisse
 - Saisonale Kartentexte in markt.js nur für Räume, die vorher laden (Läufer aus runners.js/himmel.js laden später: dort direkt mit `ADVENT.lichter ? … : …`). rooms/iss.js ist nicht eingebunden; Astrobee steht in der Satelliten-Werkstatt (rooms/satellit.js).
 - Rechnende Szenen (Regelung, Simulation): einmal im Hintergrund in Stücken vorrechnen und abspielen; Sollgröße zeitlich laufen lassen, dann schließt die Schleife nahtlos. check.py auf das Ergebnis warten lassen.
