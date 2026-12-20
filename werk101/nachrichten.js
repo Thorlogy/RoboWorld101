@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-20',
+    titel: 'Gedruckte Muskeln lassen eine Roboterflosse wedeln',
+    text: 'Forschende der Northwestern University in den USA drucken Muskeln für weiche Roboter: dünne, durchsichtige Silikon-Schläuche, gefüllt mit einer Flüssigkeit, die Strom leitet. Mit Strom werden sie länger, kürzer oder biegen sich und merken dabei selbst, wie weit sie sich bewegt haben. In Salzwasser ließen sie schon eine Roboter-Fischflosse wedeln, bis zu echten Meeres-Robotern ist es aber noch ein weiter Weg.',
+    stand: 'Forschung',
+    quellen: ['https://news.northwestern.edu/stories/2026/12/simplified-manufacturing-method-propels-artificial-muscles-forward', 'https://3dprinting.com/news/northwestern-engineers-3d-print-soft-self-sensing-artificial-muscle-fibers-with-liquid-electrodes/', 'https://www.tomorrowsworldtoday.com/robotics/robots-get-3d-printed-flexible-muscles/'],
+    figur: 'tauchroboter', hintergrund: 'labor', bewegung: 'schwimmen',
+  },
+  {
     datum: '2026-12-19',
     titel: 'Weicher Roboterfisch schwimmt schneller',
     text: 'Forschende der Cornell University und aus Kalifornien in den USA haben einem Roboterfisch eine Schwanzflosse aus einem wackelpuddingartigen Material gebaut. Innen ist die Flosse fest und außen weich, fast wie bei einem echten Fisch, und ein kleiner Motor bewegt sie hin und her. Damit schwamm er im Schnitt fast ein Viertel schneller als mit einer steifen Flosse, und in einem See war er auch schon unterwegs.',
