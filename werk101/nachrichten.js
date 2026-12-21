@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-21',
+    titel: 'NASA testet Rotoren für drei neue Mars-Hubschrauber',
+    text: 'Die NASA plant eine Mission mit drei Roboter-Hubschraubern für den Mars. Sie sollen in der Luft losgelassen werden und ganz allein nach unten fliegen, um dort nach Eis unter dem Marsboden zu suchen und Karten zu machen. Ihre Rotoren haben jetzt erste Tests in einem Windkanal geschafft, in dem die Luft ähnlich dünn ist wie auf dem Mars, und 2027 geht das Testen weiter.',
+    stand: 'Test',
+    quellen: ['https://science.nasa.gov/blogs/mars/2026/12/16/nasas-skyfall-mission-completes-initial-wind-tunnel-rotor-testing/', 'https://newspaceeconomy.ca/2026/12/17/nasa-skyfall-mars-helicopter-rotor-wind-tunnel-tests/', 'https://www.karmactive.com/nasa-skyfall-mars-helicopter-wind-tunnel-tests/'],
+    figur: 'drohne', hintergrund: 'weltraum', bewegung: 'fliegen', werk: 'heli',
+  },
+  {
     datum: '2026-12-20',
     titel: 'Gedruckte Muskeln lassen eine Roboterflosse wedeln',
     text: 'Forschende der Northwestern University in den USA drucken Muskeln für weiche Roboter: dünne, durchsichtige Silikon-Schläuche, gefüllt mit einer Flüssigkeit, die Strom leitet. Mit Strom werden sie länger, kürzer oder biegen sich und merken dabei selbst, wie weit sie sich bewegt haben. In Salzwasser ließen sie schon eine Roboter-Fischflosse wedeln, bis zu echten Meeres-Robotern ist es aber noch ein weiter Weg.',
