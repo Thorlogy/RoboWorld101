@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-23',
+    titel: 'Gehirn gewöhnt sich schnell an einen Roboter-Daumen',
+    text: 'Forschende der Universität Cambridge in England haben einen zusätzlichen Daumen aus dem 3D-Drucker gebaut, den man an der Hand trägt und mit den Zehen steuert. Rund 100 Menschen machten bei dem Versuch mit, ein Teil von ihnen übte eine Woche lang mit dem Roboter-Daumen. Danach zeigten Bilder vom Gehirn, dass es ihn schon ähnlich wie einen echten Finger behandelt, obwohl der Daumen selbst gar nichts fühlen kann.',
+    stand: 'Forschung',
+    quellen: ['https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds', 'https://gizmodo.com/people-wore-a-robotic-extra-thumb-for-a-week-heres-what-it-did-to-their-brains-2000855348', 'https://www.eurekalert.org/news-releases/1156528'],
+    figur: 'arm', hintergrund: 'labor', bewegung: 'greifen',
+  },
+  {
     datum: '2026-12-21',
     titel: 'NASA testet Rotoren für drei neue Mars-Hubschrauber',
     text: 'Die NASA plant eine Mission mit drei Roboter-Hubschraubern für den Mars. Sie sollen in der Luft losgelassen werden und ganz allein nach unten fliegen, um dort nach Eis unter dem Marsboden zu suchen und Karten zu machen. Ihre Rotoren haben jetzt erste Tests in einem Windkanal geschafft, in dem die Luft ähnlich dünn ist wie auf dem Mars, und 2027 geht das Testen weiter.',
