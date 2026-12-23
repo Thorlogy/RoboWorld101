@@ -16,6 +16,22 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-23',
+    titel: 'Gehirn gewöhnt sich schnell an einen Roboter-Daumen',
+    text: 'Forschende der Universität Cambridge in England haben einen zusätzlichen Daumen aus dem 3D-Drucker gebaut, den man an der Hand trägt und mit den Zehen steuert. Rund 100 Menschen machten bei dem Versuch mit, ein Teil von ihnen übte eine Woche lang mit dem Roboter-Daumen. Danach zeigten Bilder vom Gehirn, dass es ihn schon ähnlich wie einen echten Finger behandelt, obwohl der Daumen selbst gar nichts fühlen kann.',
+    stand: 'Forschung',
+    quellen: ['https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds', 'https://gizmodo.com/people-wore-a-robotic-extra-thumb-for-a-week-heres-what-it-did-to-their-brains-2000855348', 'https://www.eurekalert.org/news-releases/1156528'],
+    figur: 'arm', hintergrund: 'labor', bewegung: 'greifen',
+  },
+  {
+    datum: '2026-12-21',
+    titel: 'NASA testet Rotoren für drei neue Mars-Hubschrauber',
+    text: 'Die NASA plant eine Mission mit drei Roboter-Hubschraubern für den Mars. Sie sollen in der Luft losgelassen werden und ganz allein nach unten fliegen, um dort nach Eis unter dem Marsboden zu suchen und Karten zu machen. Ihre Rotoren haben jetzt erste Tests in einem Windkanal geschafft, in dem die Luft ähnlich dünn ist wie auf dem Mars, und 2027 geht das Testen weiter.',
+    stand: 'Test',
+    quellen: ['https://science.nasa.gov/blogs/mars/2026/12/16/nasas-skyfall-mission-completes-initial-wind-tunnel-rotor-testing/', 'https://newspaceeconomy.ca/2026/12/17/nasa-skyfall-mars-helicopter-rotor-wind-tunnel-tests/', 'https://www.karmactive.com/nasa-skyfall-mars-helicopter-wind-tunnel-tests/'],
+    figur: 'drohne', hintergrund: 'weltraum', bewegung: 'fliegen', werk: 'heli',
+  },
+  {
     datum: '2026-12-20',
     titel: 'Gedruckte Muskeln lassen eine Roboterflosse wedeln',
     text: 'Forschende der Northwestern University in den USA drucken Muskeln für weiche Roboter: dünne, durchsichtige Silikon-Schläuche, gefüllt mit einer Flüssigkeit, die Strom leitet. Mit Strom werden sie länger, kürzer oder biegen sich und merken dabei selbst, wie weit sie sich bewegt haben. In Salzwasser ließen sie schon eine Roboter-Fischflosse wedeln, bis zu echten Meeres-Robotern ist es aber noch ein weiter Weg.',
