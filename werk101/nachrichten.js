@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-26',
+    titel: 'Vierbeiner-Roboter zeichnet allein eine Karte',
+    text: 'Forschende der Carnegie Mellon University in den USA bringen einem Roboter mit vier Beinen bei, einen Ort allein zu erkunden. Mit einem Laser-Scanner und fünf Kameras schaut er rundherum, zeichnet eine genaue Karte und merkt sich dabei, welche Dinge und Maschinen wo stehen. Eine kleine Übungs-Baustelle schaffte er in weniger als einer Minute, später soll so ein Roboter in Fabriken helfen.',
+    stand: 'Forschung',
+    quellen: ['https://engineering.cmu.edu/news-events/news/2026/12/22-smarter-factory-floors.html', 'https://arxiv.org/html/2505.22880v3'],
+    figur: 'vierbeiner', hintergrund: 'fabrik', bewegung: 'laufen',
+  },
+  {
     datum: '2026-12-23',
     titel: 'Gehirn gewöhnt sich schnell an einen Roboter-Daumen',
     text: 'Forschende der Universität Cambridge in England haben einen zusätzlichen Daumen aus dem 3D-Drucker gebaut, den man an der Hand trägt und mit den Zehen steuert. Rund 100 Menschen machten bei dem Versuch mit, ein Teil von ihnen übte eine Woche lang mit dem Roboter-Daumen. Danach zeigten Bilder vom Gehirn, dass es ihn schon ähnlich wie einen echten Finger behandelt, obwohl der Daumen selbst gar nichts fühlen kann.',
