@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-28',
+    titel: 'NASA baut drei Hüpf-Drohnen für den Mond',
+    text: 'Auf dem Mond gibt es keine Luft, darum können Drohnen dort nicht mit Propellern fliegen. Die NASA baut deshalb drei Drohnen mit kleinen Raketen-Düsen, die am Südpol des Mondes landen und dann bis zu viermal weiterhüpfen sollen. Mit Kameras machen sie Bilder und Karten und suchen nach Eis im Boden, gerade wird ihre Steuerung an einer ganz normalen Drohne auf der Erde getestet.',
+    stand: 'Test',
+    quellen: ['https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/', 'https://starlust.org/announced-in-march-this-year-nasas-moonfall-drones-have-already-begun-to-take-shape/'],
+    figur: 'drohne', hintergrund: 'weltraum', bewegung: 'huepfen',
+  },
+  {
     datum: '2026-12-26',
     titel: 'Vierbeiner-Roboter zeichnet allein eine Karte',
     text: 'Forschende der Carnegie Mellon University in den USA bringen einem Roboter mit vier Beinen bei, einen Ort allein zu erkunden. Mit einem Laser-Scanner und fünf Kameras schaut er rundherum, zeichnet eine genaue Karte und merkt sich dabei, welche Dinge und Maschinen wo stehen. Eine kleine Übungs-Baustelle schaffte er in weniger als einer Minute, später soll so ein Roboter in Fabriken helfen.',
