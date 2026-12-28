@@ -51,6 +51,7 @@ index.html, kit.js, rooms/*.js, kinder.js, runners.js, himmel.js, welt.js, avata
 
 ## Erledigt 16.10.2026 (Version 20261016g)
 - Robo-Nachrichten abgesichert: Links nur https (`nwLinks`), Prüfskript `tools/news_check.js` (Felder, Längen, verbotene Zeichen, zwei Quellen von verschiedenen Seiten, eine davon aus `ERLAUBT`; mit `--diff` nur nachrichten.js und deren index.html-Zeile geändert). Ablauf für den täglichen Lauf in `NACHRICHTEN-AUFGABE.md`: Vorschlag als Pull Request auf Zweig `robo-nachrichten`, Nutzer führt zusammen.
+- Archiv zeigt zu jeder Meldung ein kleines laufendes Bild aus dem Baukasten (seit 20261228a, `aufLeinwand` in kit.js).
 - nachrichten.js hat einen eigenen Cache-Zähler `?v=nJJJJMMTT` (wird bei Versions-Erhöhungen nicht mit ersetzt).
 - Drohnen-Beispiel (15.10.) entfernt: keine Quelle von der Liste erlaubter Quellen.
 
