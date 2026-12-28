@@ -205,6 +205,8 @@ registerRoom({
 .nachrichten header b{font:700 20px "Saira Condensed",sans-serif;letter-spacing:.04em}.nachrichten header button,.nachrichten .zum{font:500 12px "IBM Plex Mono",monospace;background:#f3efe4;border:2px solid #2a2723;cursor:pointer;padding:3px 10px}
 .nachrichten ol{list-style:none;margin:0;padding:0;overflow-y:auto}.nachrichten li{border-top:2px solid #2a2723;padding:10px 0}
 .nachrichten .kopf{display:flex;gap:8px;align-items:baseline;font:500 12px "IBM Plex Mono",monospace}.nachrichten .st{color:#f3efe4;padding:1px 6px}
+.nachrichten li{display:flow-root}.nachrichten canvas{float:left;width:186px;height:88px;margin:4px 12px 4px 0;border:2px solid #2a2723;background:#23384d}
+@media (max-width:440px){.nachrichten canvas{float:none;display:block;margin:6px 0}}
 .nachrichten h3{font:700 17px "Saira Condensed",sans-serif;margin:4px 0}.nachrichten p{margin:0 0 6px;line-height:1.4}.nachrichten a{color:#2f5880;font:500 11px "IBM Plex Mono",monospace;margin-right:10px}`;
   document.head.appendChild(css);
   const box = document.createElement('section'); box.className = 'nachrichten'; box.hidden = true; box.setAttribute('aria-label', 'Archiv der Robo-Nachrichten');
@@ -213,6 +215,7 @@ registerRoom({
   const ol = box.querySelector('ol');
   const farbe = { Forschung: '#7b4b8e', Test: '#d9542b', Produkt: '#2e7d32' };
   const h = nwHeute();
+  const bilder = [];
   for (const n of nwListe().filter(n => n.datum <= h)) {
     const li = document.createElement('li');
     const kopf = document.createElement('div'); kopf.className = 'kopf';
@@ -221,7 +224,10 @@ registerRoom({
     kopf.append(d, s);
     const t = document.createElement('h3'); t.textContent = n.titel;
     const p = document.createElement('p'); p.textContent = n.text;
-    li.append(kopf, t, p);
+    // Vorschau: dieselbe Baukasten-Szene wie auf dem Studio-Bildschirm, halb so groß
+    const c = document.createElement('canvas'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Bild zur Meldung: ' + n.titel);
+    bilder.push({ c, n, sichtbar: false, f: -1 });
+    li.append(c, kopf, t, p);
     nwLinks(n).forEach((q, i) => { const a = document.createElement('a'); a.href = q; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Quelle ' + (i + 1); li.appendChild(a); });
     if (n.werk) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'zum'; b.textContent = 'Gibt es auch bei uns im Werk →';
@@ -230,8 +236,35 @@ registerRoom({
     }
     ol.appendChild(li);
   }
+  // Vorschaubilder zeichnen: nur bei offenem Archiv, nur sichtbare, und nur wenn sich das Bild der Hausuhr geändert hat
+  const zeichne = b => {
+    const dpr = window.devicePixelRatio || 1, W = Math.round(186 * dpr), H = Math.round(88 * dpr);
+    if (b.c.width !== W || b.c.height !== H) { b.c.width = W; b.c.height = H; b.f = -1; }
+    if (b.f === state.f) return;
+    b.f = state.f;
+    const c2 = b.c.getContext('2d');
+    c2.setTransform(1, 0, 0, 1, 0, 0); c2.clearRect(0, 0, W, H);
+    c2.setTransform(W / 372, 0, 0, H / 176, 0, 0);
+    c2.save(); c2.beginPath(); c2.rect(0, 0, 372, 176); c2.clip();
+    try { aufLeinwand(c2, () => nwSzene(b.n, state.f)); } finally { c2.restore(); }
+  };
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(es => es.forEach(e => { const b = bilder.find(x => x.c === e.target); if (b) b.sichtbar = e.isIntersecting; }), { root: ol, rootMargin: '100px' })
+    : null;
+  bilder.forEach(b => { if (io) io.observe(b.c); else b.sichtbar = true; });
+  let lauf = 0;
+  const schleife = () => {
+    if (box.hidden) { lauf = 0; return; }
+    bilder.forEach(b => { if (b.sichtbar) zeichne(b); });
+    lauf = requestAnimationFrame(schleife);
+  };
   const close = () => { box.hidden = true; };
   box.querySelector('header button').addEventListener('click', close);
   box.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); });
-  window.openNachrichten = () => { box.hidden = false; };
+  window.openNachrichten = () => {
+    box.hidden = false;
+    // Die ersten Bilder sofort zeichnen, damit nichts leer aufblitzt
+    bilder.slice(0, 4).forEach(b => { b.sichtbar = true; zeichne(b); });
+    if (!lauf) lauf = requestAnimationFrame(schleife);
+  };
 })();

@@ -2,7 +2,9 @@
    Wird vor den Räumen geladen. Alles hier ist global und von jedem Raum nutzbar. */
 'use strict';
 const canvas = document.getElementById('stage');
-const ctx = canvas.getContext('2d');
+let ctx = canvas.getContext('2d');
+// Zeichnet fn() auf eine andere Leinwand (z. B. Vorschaubilder im Nachrichten-Archiv); danach gilt wieder die Bühne.
+function aufLeinwand(c2, fn) { const alt = ctx; ctx = c2; try { fn(); } finally { ctx = alt; } }
 
 /* ---------- Welt ---------- */
 const WALL = 16, RW = 640, RH = 400, SHAFT = 160, TOP = 360, ROWS = 9;
