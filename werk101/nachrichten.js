@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-29',
+    titel: 'Mars-Rover Curiosity stellt einen Ausdauer-Rekord auf',
+    text: 'Der Roboter-Rover Curiosity fährt seit 2012 über den Mars. Am 23. Dezember war er dort 5.112 Marstage im Einsatz, einen Tag länger als der alte Rekordhalter Opportunity. Kein anderer Rover hat auf dem Mars so lange gearbeitet. Zur Feier hat er sich selbst fotografiert und klettert nun weiter einen fünf Kilometer hohen Berg hinauf.',
+    stand: 'Forschung',
+    quellen: ['https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/', 'https://curiosmos.com/curiosity-rover-longest-mars-surface-mission/'],
+    figur: 'rover', hintergrund: 'weltraum', bewegung: 'fahren', werk: 'marsrover',
+  },
+  {
     datum: '2026-12-28',
     titel: 'NASA baut drei Hüpf-Drohnen für den Mond',
     text: 'Auf dem Mond gibt es keine Luft, darum können Drohnen dort nicht mit Propellern fliegen. Die NASA baut deshalb drei Drohnen mit kleinen Raketen-Düsen, die am Südpol des Mondes landen und dann bis zu viermal weiterhüpfen sollen. Mit Kameras machen sie Bilder und Karten und suchen nach Eis im Boden, gerade wird ihre Steuerung an einer ganz normalen Drohne auf der Erde getestet.',
