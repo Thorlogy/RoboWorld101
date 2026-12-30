@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-30',
+    titel: 'Tauch-Roboter messen ein sehr warmes Meer',
+    text: 'Vor der Küste von Kalifornien in den USA tauchen kleine Roboter-Gleiter, die wie Torpedos aussehen, bis zu 500 Meter tief ins Meer und wieder hoch. Etwa alle drei Stunden ist so ein Tauchgang fertig, und die Gleiter messen dabei, wie warm und wie salzig das Wasser ist. Gerade finden sie dort das wärmste Wasser seit 20 Jahren, weil sich der Pazifik bei einer Wetterlage namens El Niño stark aufheizt.',
+    stand: 'Forschung',
+    quellen: ['https://spraydata.ucsd.edu/products/el-nino/', 'https://www.hawaiitribune-herald.com/2026/12/25/nation-world-news/like-nothing-weve-seen-before-deep-sea-robots-collect-shocking-data-on-el-ninos-potential-climax/', 'https://today.ucsd.edu/story/10-things-to-know-about-this-very-strong-el-nino'],
+    figur: 'tauchroboter', hintergrund: 'meer', bewegung: 'schwimmen',
+  },
+  {
     datum: '2026-12-29',
     titel: 'Mars-Rover Curiosity stellt einen Ausdauer-Rekord auf',
     text: 'Der Roboter-Rover Curiosity fährt seit 2012 über den Mars. Am 23. Dezember war er dort 5.112 Marstage im Einsatz, einen Tag länger als der alte Rekordhalter Opportunity. Kein anderer Rover hat auf dem Mars so lange gearbeitet. Zur Feier hat er sich selbst fotografiert und klettert nun weiter einen fünf Kilometer hohen Berg hinauf.',
