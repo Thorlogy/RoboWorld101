@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2026-12-31',
+    titel: 'Mini-Hubschrauber hebt über viermal sein Gewicht',
+    text: 'Forschende in den USA haben einen winzigen Roboter-Hubschrauber gebaut, der so viel wiegt wie eine Büroklammer und kaum breiter ist als eine Münze. Ein kleiner Stab, der sich mit dem Rotor mitdreht, hält ihn ruhig, darum hebt er mehr als viermal so viel, wie er selbst wiegt. Noch hängt er an einem Kabel, später soll er mit eigener Batterie zum Beispiel auf Feldern messen, wie feucht der Boden ist.',
+    stand: 'Forschung',
+    quellen: ['https://www.washington.edu/news/2026/12/29/december-research-highlights-tiny-flying-robot-and-searchable-street-art/', 'https://newatlas.com/technology/aviation-trick-helps-coin-copter-lift/', 'https://www.newswise.com/articles/uw-researchers-coin-sized-helicopter-can-lift-4-times-its-weight-a-first-for-tiny-flying-robots'],
+    figur: 'drohne', hintergrund: 'labor', bewegung: 'fliegen',
+  },
+  {
     datum: '2026-12-30',
     titel: 'Tauch-Roboter messen ein sehr warmes Meer',
     text: 'Vor der Küste von Kalifornien in den USA tauchen kleine Roboter-Gleiter, die wie Torpedos aussehen, bis zu 500 Meter tief ins Meer und wieder hoch. Etwa alle drei Stunden ist so ein Tauchgang fertig, und die Gleiter messen dabei, wie warm und wie salzig das Wasser ist. Gerade finden sie dort das wärmste Wasser seit 20 Jahren, weil sich der Pazifik bei einer Wetterlage namens El Niño stark aufheizt.',
