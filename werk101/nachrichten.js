@@ -16,6 +16,14 @@
      werk       (optional) ID einer Figur in RoboWorld, die dazu passt */
 const NACHRICHTEN = [
   {
+    datum: '2027-01-01',
+    titel: 'Roboter-Wagen sollen auf dem Mond ein Teleskop bilden',
+    text: 'Die NASA lässt weiter an einer Idee für ein riesiges Teleskop auf dem Mond arbeiten. Statt eines einzigen großen Spiegels sollen 15 kleine Roboter-Wagen je einen Spiegel tragen und zusammen wie ein Teleskop auf Sterne schauen, so genau, dass man Flecken auf anderen Sonnen sehen könnte. Menschen und Roboter sollen es aufbauen und pflegen, doch bis dahin dauert es noch viele Jahre.',
+    stand: 'Forschung',
+    quellen: ['https://www.nasa.gov/directorates/stmd/niac/niac-studies/a-lunar-long-baseline-optical-imaging-interferometer-artemis-enabled-stellar-imager-aesi/', 'https://www.universetoday.com/articles/nasa-moves-forward-on-phase-ii-design-for-a-kilometer-wide-super-telescope-on-the-moon', 'https://dailygalaxy.com/2026/12/moon-telescope-mirrors-robot-fleet/'],
+    figur: 'rover', hintergrund: 'weltraum', bewegung: 'fahren',
+  },
+  {
     datum: '2026-12-31',
     titel: 'Mini-Hubschrauber hebt über viermal sein Gewicht',
     text: 'Forschende in den USA haben einen winzigen Roboter-Hubschrauber gebaut, der so viel wiegt wie eine Büroklammer und kaum breiter ist als eine Münze. Ein kleiner Stab, der sich mit dem Rotor mitdreht, hält ihn ruhig, darum hebt er mehr als viermal so viel, wie er selbst wiegt. Noch hängt er an einem Kabel, später soll er mit eigener Batterie zum Beispiel auf Feldern messen, wie feucht der Boden ist.',
